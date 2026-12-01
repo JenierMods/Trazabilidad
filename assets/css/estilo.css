@@ -126,10 +126,10 @@ footer ul{padding:0}
 .flot{position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:late 2.6s ease-in-out infinite}
 @keyframes late{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 14px rgba(37,211,102,0)}}
 /* Aparecer al bajar */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.vis{opacity:1;transform:none}
-.rv.iz{transform:translateX(-40px)}.rv.de{transform:translateX(40px)}
-.rv.iz.vis,.rv.de.vis{transform:none}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vis{opacity:1;transform:none}
+.js .rv.iz{transform:translateX(-40px)}.js .rv.de{transform:translateX(40px)}
+.js .rv.iz.vis,.js .rv.de.vis{transform:none}
 @media(max-width:799px){.tb .wrap span{display:none}.tb .wrap{justify-content:center}.flecha{display:none}.cap h1{font-size:2rem}.cap{padding-bottom:74px}}
 
 /* Las animaciones que entran de lado no deben ensanchar la pagina */

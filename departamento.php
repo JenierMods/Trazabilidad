@@ -10,10 +10,10 @@ if (!isset(DEPARTAMENTOS[$slug])) {
     exit;
 }
 [$depto, $cabecera] = DEPARTAMENTOS[$slug];
-$es_region = str_starts_with($slug, 'costa-caribe');
+$es_region = strpos($slug, 'costa-caribe') === 0;
 $en = $es_region ? 'en la ' . $depto : 'en ' . $depto;
 
-$titulo = 'Trazabilidad bovina y enchapado de ganado ' . $en . ' | Jenier';
+$titulo = 'Trazabilidad bovina ' . $en . ' | Enchapado de ganado';
 $descripcion = 'Enchapado de ganado, reposición de aretes y registro de nacimientos y bajas ' . $en . ', Nicaragua. Visitas a su finca desde ' . $cabecera . ' hasta las comunidades.';
 $ruta = '/trazabilidad-bovina/' . $slug;
 $activo = 'cobertura';

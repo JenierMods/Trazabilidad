@@ -2,6 +2,7 @@
 // Datos del sitio. Lo que cambie aqui se actualiza en todas las paginas.
 if (!defined('SITIO')) {
     define('SITIO', true);
+    date_default_timezone_set('America/Managua');
 
     define('SITIO_URL', 'https://jeniermods.com');
     define('NOMBRE', 'Jenier Alvarado Ortega');
