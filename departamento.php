@@ -1,0 +1,51 @@
+<?php
+// /trazabilidad-bovina/{departamento}: una pagina por departamento o region (para Google)
+require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/bloques.php';
+
+$slug = isset($_GET['d']) && is_string($_GET['d']) ? $_GET['d'] : '';
+if (!isset(DEPARTAMENTOS[$slug])) {
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    exit;
+}
+[$depto, $cabecera] = DEPARTAMENTOS[$slug];
+$es_region = str_starts_with($slug, 'costa-caribe');
+$en = $es_region ? 'en la ' . $depto : 'en ' . $depto;
+
+$titulo = 'Trazabilidad bovina y enchapado de ganado ' . $en . ' | Jenier';
+$descripcion = 'Enchapado de ganado, reposición de aretes y registro de nacimientos y bajas ' . $en . ', Nicaragua. Visitas a su finca desde ' . $cabecera . ' hasta las comunidades.';
+$ruta = '/trazabilidad-bovina/' . $slug;
+$activo = 'cobertura';
+$ld = [[
+    '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => SITIO_URL . '/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Trazabilidad bovina ' . $en, 'item' => SITIO_URL . $ruta],
+    ],
+]];
+require __DIR__ . '/includes/header.php';
+?>
+<div class="mini-hero">
+  <img src="/assets/img/ganado-potrero-900.jpg" alt="" width="900" height="600">
+  <div class="wrap">
+    <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › Cobertura › <?= esc($depto) ?></nav>
+    <h1>Trazabilidad bovina <span><?= esc($en) ?></span></h1>
+    <p>Enchapado de ganado, reposición de aretes y registro en el sistema oficial para productores de <?= esc($es_region ? 'la ' . $depto : $depto) ?>. Coordinamos la visita a su finca, desde <?= esc($cabecera) ?> hasta las comunidades.</p>
+    <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+      <a class="btn btn-c" href="<?= esc(wa('Hola, tengo una finca ' . $en . ' y quiero información sobre la trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener"><?= icono('wa', 18) ?>Agendar por WhatsApp</a>
+      <a class="btn btn-v" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-bottom:20px"><div class="wrap texto rv">
+  <p>Si su ganado se va a vender o movilizar, la norma pide que cada animal lleve el par de aretes oficiales y esté registrado en el sistema nacional de trazabilidad del IPSA. Yo me encargo del trabajo en el corral y del reporte, para que usted no tenga que viajar ni hacer filas.</p>
+  <p>Atiendo fincas <?= esc($en) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
+</div></section>
+
+<?= bloqueServicios($es_region ? 'la ' . $depto : $depto) ?>
+<?= bloquePasos() ?>
+<?= bloqueAntes() ?>
+<?= bloqueCobertura($slug) ?>
+<?= bloqueContacto($cabecera) ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>

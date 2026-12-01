@@ -1,0 +1,82 @@
+// Jenier · Trazabilidad Bovina
+(function () {
+  'use strict';
+  var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menu del celular (panel lateral)
+  var menu = document.getElementById('menu'), btn = document.querySelector('.menu-btn'),
+      fondo = document.querySelector('.nv-fondo'), cerrar = document.querySelector('.nv-x');
+  function abrirMenu(si) {
+    if (!menu) return;
+    menu.classList.toggle('abierto', si);
+    if (fondo) fondo.classList.toggle('on', si);
+    if (btn) btn.setAttribute('aria-expanded', si ? 'true' : 'false');
+    document.documentElement.style.overflow = si ? 'hidden' : '';
+    if (si && cerrar) cerrar.focus();
+  }
+  if (btn) btn.addEventListener('click', function () { abrirMenu(true); });
+  if (cerrar) cerrar.addEventListener('click', function () { abrirMenu(false); if (btn) btn.focus(); });
+  if (fondo) fondo.addEventListener('click', function () { abrirMenu(false); });
+  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrirMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.classList.contains('abierto')) abrirMenu(false); });
+
+  // Portada: fotos que cambian solas, con flechas y puntos
+  var sl = document.querySelectorAll('.sl'), pt = document.querySelectorAll('.puntos i'), k = 0, t = null;
+  function ir(n) {
+    if (sl.length < 2) return;
+    sl[k].classList.remove('on'); if (pt[k]) pt[k].classList.remove('on');
+    k = (n + sl.length) % sl.length;
+    sl[k].classList.add('on'); if (pt[k]) pt[k].classList.add('on');
+    reiniciar();
+  }
+  function reiniciar() { clearInterval(t); if (!reducir) t = setInterval(function () { ir(k + 1); }, 6500); }
+  if (sl.length > 1) {
+    var iz = document.querySelector('.flecha.izq'), de = document.querySelector('.flecha.der');
+    if (iz) iz.addEventListener('click', function () { ir(k - 1); });
+    if (de) de.addEventListener('click', function () { ir(k + 1); });
+    pt.forEach(function (e, i) { e.addEventListener('click', function () { ir(i); }); });
+    // Deslizar con el dedo
+    var hero = document.getElementById('hero'), x0 = null;
+    if (hero) {
+      hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      hero.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ir(k + (d < 0 ? 1 : -1)); x0 = null; });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(t); else reiniciar(); });
+    reiniciar();
+  }
+
+  // Aparecer al bajar y contadores
+  var els = document.querySelectorAll('.rv');
+  function contar(b) {
+    var fin = +b.getAttribute('data-n'), suf = b.getAttribute('data-suf') || '';
+    if (reducir) { b.textContent = fin + suf; return; }
+    var t0 = performance.now();
+    (function f(ahora) { var x = Math.min(1, (ahora - t0) / 1400); b.textContent = Math.round(fin * (1 - Math.pow(1 - x, 3))) + suf; if (x < 1) requestAnimationFrame(f); })(t0);
+  }
+  if ('IntersectionObserver' in window && !reducir) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('vis'); io.unobserve(e.target);
+        var b = e.target.querySelector('[data-n]'); if (b) contar(b);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  } else {
+    els.forEach(function (e) { e.classList.add('vis'); var b = e.querySelector('[data-n]'); if (b) contar(b); });
+  }
+
+  // Formulario: arma el mensaje y abre WhatsApp
+  var f = document.getElementById('form-visita');
+  if (f) f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { var x = f.elements[n]; return x ? String(x.value || '').trim() : ''; };
+    if (!v('nombre')) { f.elements.nombre.focus(); return; }
+    var m = 'Hola, soy ' + v('nombre') + '.';
+    if (v('municipio')) m += '\nMi finca está en: ' + v('municipio') + '.';
+    m += '\nNecesito: ' + v('servicio') + '.';
+    if (v('animales')) m += '\nCantidad de animales: ' + v('animales') + '.';
+    if (v('mensaje')) m += '\n' + v('mensaje');
+    window.open('https://wa.me/' + f.getAttribute('data-wa') + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
+})();

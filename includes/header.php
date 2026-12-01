@@ -1,0 +1,80 @@
+<?php
+// Encabezado comun. Antes de incluirlo, cada pagina define:
+// $titulo, $descripcion, $ruta (ej. '/' o '/trazabilidad-bovina/boaco'), $activo (opcional), $ld (opcional)
+require_once __DIR__ . '/config.php';
+$canonical = SITIO_URL . ($ruta ?? '/');
+$activo = $activo ?? '';
+$v = @filemtime(__DIR__ . '/../assets/css/estilo.css') ?: 1;
+$vj = @filemtime(__DIR__ . '/../assets/js/sitio.js') ?: 1;
+$negocio = [
+    '@context' => 'https://schema.org',
+    '@type' => 'ProfessionalService',
+    'name' => MARCA,
+    'description' => 'Servicio de trazabilidad bovina en Nicaragua: enchapado de ganado, reposición de aretes y registro en el sistema oficial.',
+    'url' => SITIO_URL . '/',
+    'telephone' => '+' . WHATSAPP,
+    'image' => SITIO_URL . '/assets/img/og-imagen.jpg',
+    'areaServed' => ['@type' => 'Country', 'name' => 'Nicaragua'],
+    'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => 'Técnico veterinario'],
+];
+?><!doctype html>
+<html lang="es-NI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= esc($titulo) ?></title>
+<meta name="description" content="<?= esc($descripcion) ?>">
+<link rel="canonical" href="<?= esc($canonical) ?>">
+<?php if (!empty($noindex)): ?><meta name="robots" content="noindex, follow"><?php endif; ?>
+<meta name="theme-color" content="#2e7d32">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_NI">
+<meta property="og:site_name" content="<?= esc(MARCA) ?>">
+<meta property="og:title" content="<?= esc($titulo) ?>">
+<meta property="og:description" content="<?= esc($descripcion) ?>">
+<meta property="og:url" content="<?= esc($canonical) ?>">
+<meta property="og:image" content="<?= esc(SITIO_URL) ?>/assets/img/og-imagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/css/estilo.css?v=<?= $v ?>">
+<?php if (!empty($precarga)): ?><link rel="preload" as="image" href="<?= esc($precarga) ?>"><?php endif; ?>
+<script type="application/ld+json"><?= json_encode($negocio, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php foreach (($ld ?? []) as $x): ?><script type="application/ld+json"><?= json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php endforeach; ?>
+<script src="/assets/js/sitio.js?v=<?= $vj ?>" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<div class="tb"><div class="wrap"><span>Servicio de trazabilidad bovina en toda Nicaragua</span><a href="<?= esc(wa()) ?>" target="_blank" rel="noopener"><?= icono('wa', 14) ?><?= esc(TELEFONO_VER) ?></a></div></div>
+
+<header class="hd"><div class="wrap">
+  <a class="marca" href="/" aria-label="Inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
+  <div class="hd-info">
+    <div><span class="ic"><?= icono('lugar', 18) ?></span><span><b>Toda Nicaragua</b>Visitas a su finca</span></div>
+    <div><span class="ic"><?= icono(habilitado() ? 'escudo' : 'birrete', 18) ?></span><span><?= hab('<b>Habilitado por el IPSA</b>N.º ' . esc(HABILITACION), '<b>Técnico veterinario</b>Trazabilidad bovina') ?></span></div>
+    <div><span class="ic"><?= icono('tel', 18) ?></span><span><b><?= esc(TELEFONO_VER) ?></b>WhatsApp y llamadas</span></div>
+  </div>
+  <button class="menu-btn ic" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><?= icono('menu', 22) ?></button>
+</div></header>
+
+<nav class="nv" id="menu" aria-label="Menú principal"><div class="wrap">
+  <button class="nv-x ic" type="button" aria-label="Cerrar menú"><?= icono('cerrar', 22) ?></button>
+  <a href="/"<?= $activo === 'inicio' ? ' class="on" aria-current="page"' : '' ?>>Inicio</a>
+  <a href="/#servicios">Servicios</a>
+  <a href="/#como">Cómo funciona</a>
+  <a href="/#cobertura"<?= $activo === 'cobertura' ? ' class="on" aria-current="page"' : '' ?>>Cobertura</a>
+  <a href="/#preguntas">Preguntas</a>
+  <a href="/#contacto">Contacto</a>
+  <a class="wa" href="<?= esc(wa('Hola, quiero agendar una visita para trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener">Agendar visita</a>
+</div></nav>
+<div class="nv-fondo"></div>
+
+<main id="contenido">
