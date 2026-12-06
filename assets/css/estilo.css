@@ -131,7 +131,7 @@ footer ul{padding:0}
 .js .rv.vis{opacity:1;transform:none}
 .js .rv.iz{transform:translateX(-40px)}.js .rv.de{transform:translateX(40px)}
 .js .rv.iz.vis,.js .rv.de.vis{transform:none}
-@media(max-width:799px){.tb .wrap span{display:none}.tb .wrap{justify-content:center}.flecha{display:none}.cap h1{font-size:2rem}.cap{padding-bottom:74px}}
+@media(max-width:799px){.tb .wrap{justify-content:center;text-align:center}.flecha{display:none}.cap h1{font-size:2rem}.cap{padding-bottom:74px}}
 
 /* Las animaciones que entran de lado no deben ensanchar la pagina */
 main{overflow-x:hidden;overflow-x:clip}

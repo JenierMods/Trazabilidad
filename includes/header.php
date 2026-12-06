@@ -6,6 +6,8 @@ $canonical = SITIO_URL . ($ruta ?? '/');
 $activo = $activo ?? '';
 $v = @filemtime(__DIR__ . '/../assets/css/estilo.css') ?: 1;
 $vj = @filemtime(__DIR__ . '/../assets/js/sitio.js') ?: 1;
+// La imagen al compartir lleva ?v= para que WhatsApp y Facebook tomen la nueva si cambia
+$og_img = SITIO_URL . '/assets/img/og-imagen.jpg?v=' . (@filemtime(__DIR__ . '/../assets/img/og-imagen.jpg') ?: 1);
 $negocio = [
     '@context' => 'https://schema.org',
     '@type' => 'ProfessionalService',
@@ -13,7 +15,8 @@ $negocio = [
     'description' => 'Servicio de trazabilidad bovina en Nicaragua: enchapado de ganado, reposición de aretes y registro en el sistema oficial.',
     'url' => SITIO_URL . '/',
     'telephone' => '+' . WHATSAPP,
-    'image' => SITIO_URL . '/assets/img/og-imagen.jpg',
+    'image' => $og_img,
+    'logo' => SITIO_URL . '/favicon-192.png',
     'areaServed' => ['@type' => 'Country', 'name' => 'Nicaragua'],
     'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => 'Técnico veterinario'],
 ];
@@ -34,11 +37,13 @@ $negocio = [
 <meta property="og:title" content="<?= esc($titulo) ?>">
 <meta property="og:description" content="<?= esc($descripcion) ?>">
 <meta property="og:url" content="<?= esc($canonical) ?>">
-<meta property="og:image" content="<?= esc(SITIO_URL) ?>/assets/img/og-imagen.jpg">
+<meta property="og:image" content="<?= esc($og_img) ?>">
+<meta property="og:image:alt" content="Jenier · Trazabilidad Bovina: arete oficial de Nicaragua y ganado en el potrero">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +52,8 @@ $negocio = [
 <link rel="stylesheet" href="/assets/css/estilo.css?v=<?= $v ?>">
 <?php if (!empty($precarga)): ?><link rel="preload" as="image" href="<?= esc($precarga) ?>"><?php endif; ?>
 <script type="application/ld+json"><?= json_encode($negocio, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php if (($ruta ?? '/') === '/'): ?><script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => MARCA, 'alternateName' => 'Jenier Trazabilidad Bovina', 'url' => SITIO_URL . '/'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php endif; ?>
 <?php foreach (($ld ?? []) as $x): ?><script type="application/ld+json"><?= json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
 <script src="/assets/js/sitio.js?v=<?= $vj ?>" defer></script>
@@ -54,7 +61,7 @@ $negocio = [
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
-<div class="tb"><div class="wrap"><span>Servicio de trazabilidad bovina en toda Nicaragua</span><a href="<?= esc(wa()) ?>" target="_blank" rel="noopener"><?= icono('wa', 14) ?><?= esc(TELEFONO_VER) ?></a></div></div>
+<div class="tb"><div class="wrap"><span>Servicio de trazabilidad bovina en toda Nicaragua</span></div></div>
 
 <header class="hd"><div class="wrap">
   <a class="marca" href="/" aria-label="Inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
