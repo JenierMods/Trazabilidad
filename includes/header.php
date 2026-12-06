@@ -50,9 +50,7 @@ $negocio = [
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilo.css?v=<?= $v ?>">
 <?php if (!empty($precarga)): ?><link rel="preload" as="image" href="<?= esc($precarga) ?>"><?php endif; ?>
 <script type="application/ld+json"><?= json_encode($negocio, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
@@ -66,7 +64,7 @@ $negocio = [
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="hd"><div class="wrap">
-  <a class="marca" href="/" aria-label="Inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
+  <a class="marca" href="/" title="Ir al inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
   <div class="hd-info">
     <div><span class="ic"><?= icono('lugar', 18) ?></span><span><b>Toda Nicaragua</b>Visitas a su finca</span></div>
     <div><span class="ic"><?= icono('birrete', 18) ?></span><span><b><?= esc(TITULO_PROF) ?></b>Trazabilidad bovina</span></div>

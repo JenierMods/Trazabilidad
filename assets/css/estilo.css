@@ -1,3 +1,5 @@
+/* Letra Inter (licencia OFL), guardada en el sitio para que cargue mas rapido */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}
 :root{--v:#2e7d32;--v-osc:#1b5e20;--v-cl:#a5d6a7;--v-band:#8bc34a;--chapa:#f9c22e;--chapa-osc:#c99400;--tinta:#1f2a1f;--gris:#5f6b5f;--fondo:#f5f6f2;--blanco:#fff;--font:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -22,9 +24,9 @@ a{color:inherit;text-decoration:none}
 /* Menu verde */
 .nv{background:var(--v-band);display:none;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .nv .wrap{display:flex;gap:4px;height:52px;align-items:center}
-.nv a{color:#fff;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:background .2s}
-.nv a:hover,.nv a.on{background:rgba(0,0,0,.12)}
-.nv a.on{color:var(--chapa)}
+.nv a{color:var(--tinta);font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:background .2s}
+.nv a:hover{background:rgba(255,255,255,.3)}
+.nv a.on{background:var(--v-osc);color:#fff}
 .nv .wa{margin-left:auto;background:var(--chapa);color:#3b2a00}
 /* Portada con fotos */
 .hero{position:relative;height:78vh;min-height:520px;max-height:720px;overflow:hidden;background:#123}
@@ -92,7 +94,7 @@ section{padding:64px 0}
 .ps p{color:var(--gris);font-size:.9rem}
 /* Galeria con foto */
 .foto-txt{display:grid;gap:26px;align-items:center}
-.foto-txt img{width:100%;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.foto-txt img{width:100%;height:auto;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.15)}
 .foto-txt h2{font-size:1.6rem;font-weight:900;color:var(--v);text-transform:uppercase;line-height:1.2}
 .foto-txt h2::after{content:"";display:block;width:34px;height:4px;background:#26332a;margin:14px 0}
 .lst{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
@@ -117,10 +119,10 @@ form .btn{justify-content:center;border:0;cursor:pointer}
 /* Pie */
 footer{background:#f0f2ed;color:#4b574b;padding:44px 0 90px;font-size:.88rem}
 footer .g{display:grid;gap:24px}
-footer h4{color:var(--v);text-transform:uppercase;font-size:.85rem;letter-spacing:.6px;margin-bottom:10px}
+footer h2{color:var(--v);text-transform:uppercase;font-size:.85rem;letter-spacing:.6px;margin-bottom:10px}
 footer li{list-style:none;margin:5px 0}
 footer ul{padding:0}
-.aviso{border-top:1px solid #dde3d8;margin-top:26px;padding-top:16px;font-size:.78rem;color:#6b766b}
+.aviso{border-top:1px solid #dde3d8;margin-top:26px;padding-top:16px;font-size:.78rem;color:var(--gris)}
 .flot{position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:late 2.6s ease-in-out infinite}
 @keyframes late{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 14px rgba(37,211,102,0)}}
 /* Aparecer al bajar */

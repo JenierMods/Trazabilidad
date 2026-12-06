@@ -7,8 +7,8 @@
       <a class="marca" href="/"><?= logo(44) ?><span><b style="font-size:1.1rem">Jenier</b><small>Trazabilidad Bovina</small></span></a>
       <p style="margin-top:12px"><?= esc(NOMBRE) ?>, <?= esc(mb_strtolower(TITULO_PROF)) ?>. <?= hab('Operador de trazabilidad bovina habilitado por el IPSA (N.º ' . esc(HABILITACION) . ')', 'Servicio de trazabilidad bovina') ?>, con atención en toda Nicaragua.</p>
     </div>
-    <div><h4>Servicios</h4><ul><?php foreach (array_slice(servicios(), 0, 5) as $s): ?><li><a href="/#servicios"><?= esc($s[1]) ?></a></li><?php endforeach; ?></ul></div>
-    <div><h4>Contacto</h4><ul>
+    <div><h2>Servicios</h2><ul><?php foreach (array_slice(servicios(), 0, 5) as $s): ?><li><a href="/#servicios"><?= esc($s[1]) ?></a></li><?php endforeach; ?></ul></div>
+    <div><h2>Contacto</h2><ul>
       <li><a href="<?= esc(wa()) ?>" target="_blank" rel="noopener">WhatsApp: <?= esc(TELEFONO_VER) ?></a></li>
       <li><a href="tel:+<?= esc(WHATSAPP) ?>">Llamar: <?= esc(TELEFONO_VER) ?></a></li>
       <li><a href="/#cobertura">Toda Nicaragua</a></li>
