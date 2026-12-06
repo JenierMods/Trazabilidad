@@ -17,7 +17,7 @@ $de = $es_region ? 'la ' . $depto : $depto;
 $munis = MUNICIPIOS[$slug];
 $clave = MUNICIPIOS_CLAVE[$slug];
 $titulo = hab('Enchapador habilitado ', 'Enchapador de ganado ') . $en . ' | Trazabilidad bovina';
-$descripcion = 'Enchapado de ganado bovino ' . $en . ': ' . implode(', ', $clave) . ' y sus ' . count($munis) . ' municipios. Aretes oficiales, reposición y registro de nacimientos y bajas.';
+$descripcion = 'Enchapado de ganado bovino ' . $en . ': ' . implode(', ', $clave) . ' y sus ' . count($munis) . ' municipios. Aretes (chapas), reposición y registro del ganado.';
 $ruta = '/trazabilidad-bovina/' . $slug;
 $activo = 'cobertura';
 $ld = [[
@@ -51,12 +51,12 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <section style="padding-bottom:20px"><div class="wrap texto rv">
-  <p>Si su ganado se va a vender o movilizar, la norma pide que cada animal lleve el par de aretes oficiales y esté registrado en el sistema nacional de trazabilidad del IPSA. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
+  <p>Enchapar o aretear el ganado es ponerle a cada animal su par de aretes oficiales, las chapas, y hacer el registro del ganado en el sistema nacional de trazabilidad del IPSA. Si su ganado se va a vender o movilizar, la norma lo pide. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
   <p>Como enchapador<?= hab(' habilitado', '') ?>, atiendo fincas en todo <?= esc($de) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
 </div></section>
 
 <section class="munis-sec" id="municipios"><div class="wrap">
-  <div class="tit rv"><h2>Municipios que atiendo <?= esc($en) ?></h2><p>Llego a la finca en cualquiera de los <?= count($munis) ?> municipios y sus comarcas. Si su comunidad no aparece, escríbame igual.</p></div>
+  <div class="tit rv"><h2>Municipios que atiendo <?= esc($en) ?></h2><p><?= $es_region ? esc('Región Autónoma de la ' . $depto . ' (' . ($slug === 'costa-caribe-norte' ? 'RACCN' : 'RACCS') . '). ') : '' ?>Llego a la finca en cualquiera de los <?= count($munis) ?> municipios y sus comarcas. Si su comunidad no aparece, escríbame igual.</p></div>
   <ul class="dps munis rv"><?php foreach ($munis as $m): ?><li><span><?= esc($m) ?></span></li><?php endforeach; ?></ul>
 </div></section>
 
