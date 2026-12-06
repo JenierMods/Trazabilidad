@@ -50,22 +50,22 @@ const DEPARTAMENTOS = [
 
 // Servicios: [icono, titulo, descripcion]
 const SERVICIOS = [
-    ['arete',   'Enchapado de ganado',      'Colocación del par de aretes oficiales (bandera y botón) a cada animal, con su registro en el sistema.'],
-    ['repone',  'Reposición de aretes',     'Si un animal perdió la bandera o el botón, se repone sin perder su historial.'],
-    ['mas',     'Registro de nacimientos',  'Alta de los terneros nacidos en su finca para que tengan su identificación oficial.'],
-    ['menos',   'Reporte de bajas',         'Baja de animales por venta, sacrificio o muerte, para mantener su inventario al día.'],
-    ['finca',   'Registro de su finca',     'Le ayudo con el trámite del código de su finca ante el IPSA.'],
-    ['traspaso','Traspasos y movimientos',  'Apoyo para registrar la venta o el traslado de animales entre fincas.'],
+    ['arete',   'Enchapado de ganado',      'Colocación del par de aretes oficiales (bandera y botón) en su finca, con el registro de cada animal en el sistema oficial.'],
+    ['repone',  'Reposición de aretes',     'Si un animal perdió la bandera o el botón, se repone y el animal no pierde su trazabilidad.'],
+    ['mas',     'Registro de nacimientos',  'Identificación y registro de los terneros nacidos en su finca. La norma lo pide desde los seis meses de edad, o antes si van a salir de la finca.'],
+    ['menos',   'Reporte de bajas',         'Reporte de animales muertos, consumidos o perdidos, para mantener su inventario al día en el sistema.'],
+    ['finca',   'Registro de su finca',     'Inscripción de su finca y de usted como productor para obtener el código de finca (CUE). Si alquila la finca, se registra como arrendatario.'],
+    ['traspaso','Traspasos y movimientos',  'Reporte al sistema de los traslados de animales entre fincas. La carta de venta y la guía de movimiento (GUMA) las emite la alcaldía.'],
 ];
 
 // Preguntas frecuentes (tambien van a Google como datos estructurados)
 function preguntas(): array {
     return [
-        ['¿Por qué tengo que enchapar mi ganado?', 'La norma de trazabilidad pide que los bovinos que se venden o se movilizan lleven el par de aretes oficiales y estén registrados en el sistema nacional del IPSA.'],
-        ['¿Qué pasa si mi animal perdió un arete?', 'Si perdió solo la bandera o solo el botón, se hace una reposición y el animal conserva su historial. Si perdió los dos y no se puede saber cuál era su código, se le colocan aretes nuevos.'],
-        ['¿Cuánto cuesta el servicio?', 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
+        ['¿Por qué tengo que enchapar mi ganado?', 'La norma de trazabilidad (NTON 11 004) pide identificar a los bovinos con el par de aretes oficiales desde los seis meses de edad, o antes si salen de la finca. Para venderlos, movilizarlos o llevarlos al matadero deben portar ambos aretes y estar registrados en el sistema nacional.'],
+        ['¿Qué pasa si mi animal perdió un arete?', 'Si perdió solo la bandera o solo el botón, se hace la reposición y el animal no pierde su trazabilidad. Si perdió los dos y no se puede demostrar cuál era su arete, se identifica como animal nuevo.'],
+        ['¿Cuánto cuesta el servicio?', 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio del servicio antes de la visita. Yo no vendo aretes: los aretes oficiales se entregan a nombre de su finca.'],
         ['¿Atiende en mi departamento?', 'Sí, atiendo en toda Nicaragua. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
-        ['¿Usted es del IPSA?', hab('No. Soy un operador independiente habilitado por el IPSA para hacer el trabajo de trazabilidad. Los documentos oficiales los emite el IPSA.', 'No. Ofrezco un servicio independiente de trazabilidad bovina. Los registros y documentos oficiales los emite el IPSA.')],
+        ['¿Usted es del IPSA?', hab('No. Soy un operador independiente habilitado por el IPSA para hacer el trabajo de trazabilidad. El código de finca lo genera el sistema oficial del IPSA.', 'No. Ofrezco un servicio independiente de trazabilidad bovina. El código de finca lo genera el sistema oficial del IPSA.')],
     ];
 }
 

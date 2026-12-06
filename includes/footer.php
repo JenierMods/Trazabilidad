@@ -14,7 +14,7 @@
       <li><a href="/#cobertura">Toda Nicaragua</a></li>
     </ul></div>
   </div>
-  <p class="aviso">Servicio independiente<?= hab(' de un operador habilitado por el', ', no pertenece al') ?> Instituto de Protección y Sanidad Agropecuaria (IPSA). Esta página no es del IPSA. Los registros, códigos de finca y guías oficiales los emite el IPSA.</p>
+  <p class="aviso">Servicio independiente<?= hab(' de un operador habilitado por el', ', no pertenece al') ?> Instituto de Protección y Sanidad Agropecuaria (IPSA). Esta página no es del IPSA. El código de finca lo genera el sistema oficial del IPSA; la carta de venta y la guía de movimiento (GUMA) las emite la alcaldía.</p>
   <p class="aviso" style="border:0;margin-top:6px;padding-top:0">Fotos: ganado Brahman, Bernard Gagnon (dominio público, CC0) · Enchapado en manga, Loren Kerns (<a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener license">CC BY 2.0</a>), recortada. · © <?= date('Y') ?> <?= esc(NOMBRE) ?></p>
 </div></footer>
 
