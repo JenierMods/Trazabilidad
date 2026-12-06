@@ -41,8 +41,8 @@ require __DIR__ . '/includes/header.php';
   <img src="/assets/img/ganado-potrero-900.jpg" alt="" width="900" height="600">
   <div class="wrap">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › Cobertura › <?= esc($depto) ?></nav>
-    <h1>Enchapado y trazabilidad bovina <span><?= esc($en) ?></span></h1>
-    <p>Aretes oficiales, reposición y registro en el sistema del IPSA para productores de <?= esc(listaY(array_merge($clave, ['todo ' . $de]))) ?>. Coordinamos la visita a su finca, hasta las comunidades.</p>
+    <h1>Enchapado de ganado <span><?= esc($en) ?></span></h1>
+    <p>Trazabilidad bovina: aretes oficiales, reposición y registro en el sistema del IPSA para productores de <?= esc(listaY(array_merge($clave, ['todo ' . $de]))) ?>. Coordinamos la visita a su finca, hasta las comunidades.</p>
     <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
       <a class="btn btn-c" href="<?= esc(wa('Hola, tengo una finca ' . $en . ' y quiero información sobre la trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener"><?= icono('wa', 18) ?>Agendar por WhatsApp</a>
       <a class="btn btn-v" href="#servicios">Ver servicios</a>
