@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
-if (!headers_sent()) http_response_code(404);
+// Direcciones que no existen (por ejemplo las de la pagina anterior): 410 = ya no existe,
+// asi Google las quita mas rapido. Si la llama otra pagina del sitio, queda en 404.
+if (!headers_sent()) http_response_code((($_SERVER['REDIRECT_STATUS'] ?? '') === '404') ? 410 : 404);
 $titulo = 'Página no encontrada | Jenier · Trazabilidad Bovina';
 $descripcion = 'La página que busca no existe.';
 $ruta = '/';
