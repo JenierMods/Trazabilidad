@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
   <div class="wrap">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › Cobertura › <?= esc($depto) ?></nav>
     <h1>Enchapado de ganado <span><?= esc($en) ?></span></h1>
-    <p>Trazabilidad bovina: aretes oficiales, reposición y registro en el sistema del IPSA para productores de <?= esc(listaY(array_merge($clave, ['todo ' . $de]))) ?>. Coordinamos la visita a su finca, hasta las comunidades.</p>
+    <p>Trazabilidad bovina: aretes oficiales, reposición y registro en el sistema del IPSA para productores de <?= esc(listaY(array_merge($clave, [($es_region ? 'toda ' : 'todo ') . $de]))) ?>. Coordinamos la visita a su finca, hasta las comunidades.</p>
     <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
       <a class="btn btn-c" href="<?= esc(wa('Hola, tengo una finca ' . $en . ' y quiero información sobre la trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener"><?= icono('wa', 18) ?>Agendar por WhatsApp</a>
       <a class="btn btn-v" href="#servicios">Ver servicios</a>
@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
 
 <section style="padding-bottom:20px"><div class="wrap texto rv">
   <p>Enchapar o aretear el ganado es ponerle a cada animal su par de aretes oficiales, las chapas, y hacer el registro del ganado en el sistema nacional de trazabilidad del IPSA. Si su ganado se va a vender o movilizar, la norma lo pide. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
-  <p>Como enchapador<?= hab(' habilitado', '') ?>, atiendo fincas en todo <?= esc($de) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
+  <p>Como enchapador<?= hab(' habilitado', '') ?>, atiendo fincas en <?= $es_region ? "toda" : "todo" ?> <?= esc($de) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
 </div></section>
 
 <section class="munis-sec" id="municipios"><div class="wrap">
