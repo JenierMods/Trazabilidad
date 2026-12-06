@@ -1,0 +1,5 @@
+Suba aqui las fotos de su trabajo (JPG, PNG o WEBP).
+La pagina crea sola una copia liviana en la carpeta "min" y la muestra en "Mi trabajo".
+Las fotos originales no se pueden abrir desde internet; solo se ven las copias.
+Ponga nombres que describan la foto, por ejemplo: enchapado-boaco.jpg
+Para quitar una foto, borrela de aqui y tambien su copia en la carpeta "min".

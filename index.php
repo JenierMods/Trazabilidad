@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/bloques.php';
+require_once __DIR__ . '/includes/galeria.php';
 $titulo = 'Trazabilidad bovina en Nicaragua | Enchapado de ganado - Jenier';
 $descripcion = 'Enchapado de ganado, reposición de aretes y registro de nacimientos y bajas en el sistema oficial del IPSA. Técnico veterinario con servicio en toda Nicaragua.';
 $ruta = '/';
@@ -27,29 +28,26 @@ require __DIR__ . '/includes/header.php';
   <div class="puntos" aria-hidden="true"><i class="on"></i><i></i></div>
 </div>
 
-<div class="intro wrap rv">
-  <p>Soy <?= esc(NOMBRE) ?>, técnico veterinario<?= hab(' y operador de trazabilidad habilitado por el IPSA', ' y estudiante de cuarto año de Medicina Veterinaria') ?>. Llego a su finca para identificar su ganado con los aretes oficiales y registrarlo en el sistema nacional, para que pueda venderlo y movilizarlo sin problemas.</p>
-  <div class="btns"><a class="btn btn-o" href="#como">Cómo funciona</a><a class="btn btn-o" href="#preguntas">Preguntas frecuentes</a></div>
-</div>
-
-<div class="band"><div class="wrap rv"><h2>Trazabilidad <span>bovina.</span></h2><small>Técnico veterinario · Toda Nicaragua</small></div></div>
-
-<?= bloqueServicios() ?>
-<?= bloqueNumeros() ?>
-<?= bloquePasos() ?>
-<?= bloqueAntes() ?>
-
-<section style="padding-top:0"><div class="wrap foto-txt">
-  <div class="rv iz"><h2>Sobre mí</h2>
-    <p style="color:var(--gris)">Soy <?= esc(NOMBRE) ?>, técnico veterinario y estudiante de cuarto año de Medicina Veterinaria. Trabajo con productores para que su ganado esté identificado y registrado como lo pide la norma, sin complicaciones.</p>
+<section class="yo-sec"><div class="wrap foto-txt yo-g">
+  <figure class="yo rv iz"><img src="/assets/img/jenier-480.jpg" srcset="/assets/img/jenier-480.jpg 480w, /assets/img/jenier-800.jpg 800w" sizes="(min-width:800px) 380px, 90vw" width="480" height="600" alt="<?= esc(NOMBRE) ?>, técnico veterinario">
+    <figcaption><b><?= esc(NOMBRE) ?></b><?= hab('Operador habilitado por el IPSA · N.º ' . esc(HABILITACION), 'Técnico veterinario') ?></figcaption></figure>
+  <div class="rv de"><h2>Quién lo atiende</h2>
+    <p style="color:var(--gris)">Soy <?= esc(NOMBRE) ?>, técnico veterinario<?= hab(' y operador de trazabilidad habilitado por el IPSA', '') ?>. Llego a su finca para colocar los aretes oficiales a su ganado y registrarlo en el sistema, para que pueda venderlo y movilizarlo sin problemas.</p>
     <ul class="lst">
       <?php if (habilitado()): ?><li><span class="ic"><?= icono('check', 13) ?></span>Operador habilitado por el IPSA (N.º <?= esc(HABILITACION) ?>)</li><?php endif; ?>
       <li><span class="ic"><?= icono('check', 13) ?></span>Atención directa, sin intermediarios</li>
       <li><span class="ic"><?= icono('check', 13) ?></span>Precio claro antes de cada visita</li>
       <li><span class="ic"><?= icono('check', 13) ?></span>Servicio en toda Nicaragua</li>
     </ul></div>
-  <img class="rv de" src="/assets/img/ganado-potrero-900.jpg" width="900" height="600" alt="Ganado Brahman en el potrero" loading="lazy">
 </div></section>
+
+<div class="band"><div class="wrap rv"><h2>Trazabilidad <span>bovina.</span></h2><small>Técnico veterinario · Toda Nicaragua</small></div></div>
+
+<?= bloqueServicios() ?>
+<?= bloqueNumeros() ?>
+<?= bloquePasos() ?>
+<?= bloqueGaleria() ?>
+<?= bloqueAntes() ?>
 
 <?= bloqueCobertura() ?>
 <?= bloquePreguntas() ?>

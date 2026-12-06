@@ -10,9 +10,14 @@ if (!defined('SITIO')) {
     define('WHATSAPP', '50577530939');           // sin + ni espacios
     define('TELEFONO_VER', '+505 7753 0939');     // como se muestra
 
-    // Numero de habilitacion del IPSA. Mientras este vacio, la pagina NO dice
-    // "habilitado por el IPSA". Cuando le entreguen su numero, escribalo aqui.
-    define('HABILITACION', '');
+    // Numero de habilitacion del IPSA. Si se deja vacio, la pagina NO dice
+    // "habilitado por el IPSA".
+    // AHORA ES UN NUMERO DE PRUEBA. Cuando le entreguen el numero real:
+    //   1) escribalo aqui en lugar de 00000
+    //   2) cambie HAB_PRUEBA a false
+    // Mientras HAB_PRUEBA sea true, Google no guarda la pagina (noindex).
+    define('HABILITACION', '00000');
+    define('HAB_PRUEBA', true);
 }
 
 function esc($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -50,22 +55,22 @@ const DEPARTAMENTOS = [
 
 // Servicios: [icono, titulo, descripcion]
 const SERVICIOS = [
-    ['arete',   'Enchapado de ganado',      'Colocación del par de aretes oficiales (bandera y botón) en su finca, con el registro de cada animal en el sistema oficial.'],
-    ['repone',  'Reposición de aretes',     'Si un animal perdió la bandera o el botón, se repone y el animal no pierde su trazabilidad.'],
-    ['mas',     'Registro de nacimientos',  'Identificación y registro de los terneros nacidos en su finca. La norma lo pide desde los seis meses de edad, o antes si van a salir de la finca.'],
-    ['menos',   'Reporte de bajas',         'Reporte de animales muertos, consumidos o perdidos, para mantener su inventario al día en el sistema.'],
-    ['finca',   'Registro de su finca',     'Inscripción de su finca y de usted como productor para obtener el código de finca (CUE). Si alquila la finca, se registra como arrendatario.'],
-    ['traspaso','Traspasos y movimientos',  'Reporte al sistema de los traslados de animales entre fincas. La carta de venta y la guía de movimiento (GUMA) las emite la alcaldía.'],
+    ['arete',   'Enchapado de ganado',      'Colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.'],
+    ['repone',  'Reposición de aretes',     'Si un animal perdió la bandera o el botón, se repone y no pierde su trazabilidad.'],
+    ['mas',     'Registro de nacimientos',  'Aretes y registro para sus terneros, desde los seis meses de edad o antes si salen de la finca.'],
+    ['menos',   'Reporte de bajas',         'Reporte de animales muertos, consumidos o perdidos, para tener su inventario al día.'],
+    ['finca',   'Registro de su finca',     'Inscripción de su finca en el sistema para obtener su código (CUE).'],
+    ['traspaso','Traspasos y movimientos',  'Reporte al sistema de los traslados de animales entre fincas.'],
 ];
 
 // Preguntas frecuentes (tambien van a Google como datos estructurados)
 function preguntas(): array {
     return [
-        ['¿Por qué tengo que enchapar mi ganado?', 'La norma de trazabilidad (NTON 11 004) pide identificar a los bovinos con el par de aretes oficiales desde los seis meses de edad, o antes si salen de la finca. Para venderlos, movilizarlos o llevarlos al matadero deben portar ambos aretes y estar registrados en el sistema nacional.'],
-        ['¿Qué pasa si mi animal perdió un arete?', 'Si perdió solo la bandera o solo el botón, se hace la reposición y el animal no pierde su trazabilidad. Si perdió los dos y no se puede demostrar cuál era su arete, se identifica como animal nuevo.'],
-        ['¿Cuánto cuesta el servicio?', 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio del servicio antes de la visita. Yo no vendo aretes: los aretes oficiales se entregan a nombre de su finca.'],
+        ['¿Por qué tengo que enchapar mi ganado?', 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
+        ['¿Qué pasa si mi animal perdió un arete?', 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos, se le colocan aretes nuevos.'],
+        ['¿Cuánto cuesta el servicio?', 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
         ['¿Atiende en mi departamento?', 'Sí, atiendo en toda Nicaragua. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
-        ['¿Usted es del IPSA?', hab('No. Soy un operador independiente habilitado por el IPSA para hacer el trabajo de trazabilidad. El código de finca lo genera el sistema oficial del IPSA.', 'No. Ofrezco un servicio independiente de trazabilidad bovina. El código de finca lo genera el sistema oficial del IPSA.')],
+        ['¿Usted es del IPSA?', hab('No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.', 'No. Ofrezco un servicio independiente de trazabilidad bovina.')],
     ];
 }
 

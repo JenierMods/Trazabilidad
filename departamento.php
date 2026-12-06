@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <section style="padding-bottom:20px"><div class="wrap texto rv">
-  <p>Si su ganado se va a vender o movilizar, la norma pide que cada animal lleve el par de aretes oficiales y esté registrado en el sistema nacional de trazabilidad del IPSA. Yo me encargo del trabajo en el corral y del reporte al sistema, para que su ganado quede identificado como pide la norma.</p>
+  <p>Si su ganado se va a vender o movilizar, la norma pide que cada animal lleve el par de aretes oficiales y esté registrado en el sistema nacional de trazabilidad del IPSA. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
   <p>Atiendo fincas <?= esc($en) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
 </div></section>
 

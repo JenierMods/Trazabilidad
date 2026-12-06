@@ -68,7 +68,7 @@ function bloqueContacto(string $municipio = ''): string {
 }
 
 function bloqueAntes(): string {
-    $l = ['Cédula de identidad vigente del dueño', 'Código de la finca (CUE). Si no lo tiene, documento de propiedad o de arriendo para inscribirla', 'Matrícula de fierro', 'Cartas de venta de los animales comprados', 'Ganado reunido en el corral o la manga'];
+    $l = ['Cédula del dueño', 'Código de la finca (CUE) o documento de la propiedad', 'Matrícula de fierro', 'Cartas de venta de los animales comprados', 'Ganado reunido en el corral o la manga'];
     $h = '<section><div class="wrap foto-txt"><img class="rv iz" src="/assets/img/enchapado-manga-900.jpg" srcset="/assets/img/enchapado-manga-900.jpg 900w, /assets/img/enchapado-manga.jpg 1600w" sizes="(min-width:800px) 560px, 100vw" width="900" height="518" alt="Colocación de aretes a un bovino en la manga" loading="lazy">'
        . '<div class="rv de"><h2>Antes de la visita</h2><p style="color:var(--gris)">Con esto el trabajo en su finca es más rápido. Si le falta algo, escríbame y lo vemos juntos.</p><ul class="lst">';
     foreach ($l as $x) $h .= '<li><span class="ic">' . icono('check', 13) . '</span>' . esc($x) . '</li>';

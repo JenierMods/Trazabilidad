@@ -13,6 +13,8 @@ RewriteRule ^(.*)$ https://jeniermods.com/$1 [R=301,L]
 
 # Los archivos internos no se abren desde el navegador
 RewriteRule ^includes/ - [F,L]
+# Fotos de trabajo: solo se ven las copias livianas de fotos/min
+RewriteRule ^fotos/(?!min/) - [F,L]
 
 # Quitar /index.php de la direccion
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]

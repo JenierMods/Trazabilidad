@@ -189,3 +189,19 @@ details p{color:var(--gris);padding-bottom:16px;font-size:.94rem}
   .fila{grid-template-columns:1fr 1fr}
   footer .g{grid-template-columns:2fr 1fr 1fr}
 }
+/* Quien lo atiende (foto) */
+.yo-sec{padding-top:48px}
+.yo{margin:0 auto;max-width:380px;width:100%}
+.foto-txt .yo img{height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px 12px 0 0;box-shadow:none;display:block}
+.yo figcaption{background:var(--v);color:#fff;padding:12px 16px;border-radius:0 0 12px 12px;font-size:.88rem;line-height:1.4;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.yo figcaption b{display:block;font-size:1rem}
+/* Galeria Mi trabajo */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal a{display:block;border-radius:10px;overflow:hidden;background:#e8efe9}
+.gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s}
+.gal a:hover img{transform:scale(1.04)}
+.visor{margin:auto;border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+.visor::backdrop{background:rgba(0,0,0,.85)}
+.visor img{max-width:94vw;max-height:88vh;display:block;border-radius:8px}
+.visor button{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#26332a;cursor:pointer;font-size:1.4rem;line-height:1}
+@media(min-width:800px){.foto-txt.yo-g{grid-template-columns:380px 1fr}.gal{grid-template-columns:repeat(3,1fr);gap:14px}}

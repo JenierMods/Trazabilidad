@@ -80,3 +80,23 @@
     window.open('https://wa.me/' + f.getAttribute('data-wa') + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
   });
 })();
+
+// Galeria: abre la foto en grande sin salir de la pagina
+(function () {
+  var g = document.querySelector('.gal');
+  if (!g || typeof HTMLDialogElement !== 'function') return;
+  var d = document.createElement('dialog');
+  d.className = 'visor';
+  d.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar">×</button>';
+  document.body.appendChild(d);
+  var im = d.querySelector('img');
+  g.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    im.src = a.getAttribute('href');
+    im.alt = (a.querySelector('img') || {}).alt || '';
+    d.showModal();
+  });
+  d.addEventListener('click', function () { d.close(); });
+})();
