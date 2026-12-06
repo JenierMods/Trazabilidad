@@ -205,3 +205,7 @@ details p{color:var(--gris);padding-bottom:16px;font-size:.94rem}
 .visor img{max-width:94vw;max-height:88vh;display:block;border-radius:8px}
 .visor button{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#26332a;cursor:pointer;font-size:1.4rem;line-height:1}
 @media(min-width:800px){.foto-txt.yo-g{grid-template-columns:380px 1fr}.gal{grid-template-columns:repeat(3,1fr);gap:14px}}
+.gal .rv{opacity:1;transform:none}
+.paginas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.paginas a{min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid var(--v);color:var(--v);font-weight:700;text-decoration:none}
+.paginas a.on{background:var(--v);color:#fff}

@@ -3,21 +3,22 @@
 if (!defined('SITIO')) {
     define('SITIO', true);
     date_default_timezone_set('America/Managua');
+    require_once __DIR__ . '/datos.php';
 
     define('SITIO_URL', 'https://jeniermods.com');
     define('NOMBRE', 'Jenier Alvarado Ortega');
     define('MARCA', 'Jenier · Trazabilidad Bovina');
-    define('WHATSAPP', '50577530939');           // sin + ni espacios
-    define('TELEFONO_VER', '+505 7753 0939');     // como se muestra
 
-    // Numero de habilitacion del IPSA. Si se deja vacio, la pagina NO dice
-    // "habilitado por el IPSA".
-    // AHORA ES UN NUMERO DE PRUEBA. Cuando le entreguen el numero real:
-    //   1) escribalo aqui en lugar de 00000
-    //   2) cambie HAB_PRUEBA a false
-    // Mientras HAB_PRUEBA sea true, Google no guarda la pagina (noindex).
-    define('HABILITACION', '00000');
-    define('HAB_PRUEBA', true);
+    // Estos datos se cambian desde el panel (/panel), no aqui.
+    $c = contenido();
+    define('WHATSAPP', preg_replace('/\D/', '', (string)$c['whatsapp']));  // sin + ni espacios
+    define('TELEFONO_VER', (string)$c['telefono_ver']);                    // como se muestra
+    define('TITULO_PROF', (string)$c['titulo_prof']);
+    // Numero de habilitacion del IPSA. Si esta vacio, la pagina NO dice "habilitado".
+    // Mientras este marcado como "de prueba", Google no guarda la pagina (noindex).
+    define('HABILITACION', trim((string)$c['habilitacion']));
+    define('HAB_PRUEBA', (bool)$c['hab_prueba']);
+    unset($c);
 }
 
 function esc($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -53,25 +54,23 @@ const DEPARTAMENTOS = [
     'costa-caribe-sur'   => ['Costa Caribe Sur', 'Bluefields'],
 ];
 
+// Iconos que se pueden escoger para un servicio
+const ICONOS_SERVICIO = ['arete' => 'Arete', 'repone' => 'Reponer', 'mas' => 'Agregar', 'menos' => 'Quitar', 'finca' => 'Finca', 'traspaso' => 'Traslado', 'escudo' => 'Escudo', 'lugar' => 'Lugar', 'check' => 'Visto'];
+
 // Servicios: [icono, titulo, descripcion]
-const SERVICIOS = [
-    ['arete',   'Enchapado de ganado',      'Colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.'],
-    ['repone',  'Reposición de aretes',     'Si un animal perdió la bandera o el botón, se repone y no pierde su trazabilidad.'],
-    ['mas',     'Registro de nacimientos',  'Aretes y registro para sus terneros, desde los seis meses de edad o antes si salen de la finca.'],
-    ['menos',   'Reporte de bajas',         'Reporte de animales muertos, consumidos o perdidos, para tener su inventario al día.'],
-    ['finca',   'Registro de su finca',     'Inscripción de su finca en el sistema para obtener su código (CUE).'],
-    ['traspaso','Traspasos y movimientos',  'Reporte al sistema de los traslados de animales entre fincas.'],
-];
+function servicios(): array {
+    return array_map(fn($s) => [isset(ICONOS_SERVICIO[$s['icono'] ?? '']) ? $s['icono'] : 'arete', (string)($s['titulo'] ?? ''), (string)($s['texto'] ?? '')], contenido()['servicios']);
+}
 
 // Preguntas frecuentes (tambien van a Google como datos estructurados)
 function preguntas(): array {
-    return [
-        ['¿Por qué tengo que enchapar mi ganado?', 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
-        ['¿Qué pasa si mi animal perdió un arete?', 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos, se le colocan aretes nuevos.'],
-        ['¿Cuánto cuesta el servicio?', 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
-        ['¿Atiende en mi departamento?', 'Sí, atiendo en toda Nicaragua. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
-        ['¿Usted es del IPSA?', hab('No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.', 'No. Ofrezco un servicio independiente de trazabilidad bovina.')],
-    ];
+    return array_map(fn($p) => [(string)($p['pregunta'] ?? ''), (string)($p['respuesta'] ?? '')], contenido()['preguntas']);
+}
+
+// Departamentos que se muestran (se pueden quitar desde el panel)
+function deptosActivos(): array {
+    $off = (array)contenido()['deptos_off'];
+    return array_filter(DEPARTAMENTOS, fn($k) => !in_array($k, $off, true), ARRAY_FILTER_USE_KEY);
 }
 
 function icono(string $n, int $t = 26): string {
@@ -102,4 +101,18 @@ function icono(string $n, int $t = 26): string {
 function logo(int $t = 54): string {
     $w = (int)round($t * 617 / 815);
     return '<img class="logo-arete" src="/assets/img/logo-arete-96.png" srcset="/assets/img/logo-arete-96.png 1x, /assets/img/logo-arete-192.png 2x" width="' . $w . '" height="' . $t . '" alt="">';
+}
+
+// Foto de "Quien lo atiende": [chica, grande]. Si no subio una en el panel, usa la de fabrica.
+function fotoYo(): array {
+    $id = (string)contenido()['yo_foto'];
+    if (preg_match('/^[a-f0-9]{12}$/', $id) && is_file(RAIZ . "/fotos/sitio/yo-$id-800.jpg")) return ["/fotos/sitio/yo-$id-480.jpg", "/fotos/sitio/yo-$id-800.jpg"];
+    return ['/assets/img/jenier-480.jpg', '/assets/img/jenier-800.jpg'];
+}
+
+// Fotos de la portada: [chica, grande, ancho, alto]
+function fotoPortada(int $i): array {
+    $id = (string)(contenido()['portada'][$i]['foto'] ?? '');
+    if (preg_match('/^[a-f0-9]{12}$/', $id) && ($t = @getimagesize(RAIZ . "/fotos/sitio/portada-$id-1600.jpg"))) return ["/fotos/sitio/portada-$id-900.jpg", "/fotos/sitio/portada-$id-1600.jpg", $t[0], $t[1]];
+    return $i === 0 ? ['/assets/img/ganado-potrero-900.jpg', '/assets/img/ganado-potrero.jpg', 1600, 1067] : ['/assets/img/enchapado-manga-900.jpg', '/assets/img/enchapado-manga.jpg', 1600, 921];
 }

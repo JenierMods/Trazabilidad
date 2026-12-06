@@ -18,7 +18,7 @@ $negocio = [
     'image' => $og_img,
     'logo' => SITIO_URL . '/favicon-192.png',
     'areaServed' => ['@type' => 'Country', 'name' => 'Nicaragua'],
-    'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => 'Técnico veterinario', 'image' => SITIO_URL . '/assets/img/jenier-800.jpg'],
+    'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => TITULO_PROF, 'image' => SITIO_URL . fotoYo()[1]],
 ];
 ?><!doctype html>
 <html lang="es-NI">
@@ -65,7 +65,7 @@ $negocio = [
   <a class="marca" href="/" aria-label="Inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
   <div class="hd-info">
     <div><span class="ic"><?= icono('lugar', 18) ?></span><span><b>Toda Nicaragua</b>Visitas a su finca</span></div>
-    <div><span class="ic"><?= icono('birrete', 18) ?></span><span><b>Técnico veterinario</b>Trazabilidad bovina</span></div>
+    <div><span class="ic"><?= icono('birrete', 18) ?></span><span><b><?= esc(TITULO_PROF) ?></b>Trazabilidad bovina</span></div>
     <?php if (habilitado()): ?><div><span class="ic"><?= icono('escudo', 18) ?></span><span><b>Habilitado por el IPSA</b>N.º <?= esc(HABILITACION) ?></span></div><?php endif; ?>
   </div>
   <button class="menu-btn ic" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><?= icono('menu', 22) ?></button>

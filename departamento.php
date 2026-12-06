@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/bloques.php';
 
 $slug = isset($_GET['d']) && is_string($_GET['d']) ? $_GET['d'] : '';
-if (!isset(DEPARTAMENTOS[$slug])) {
+if (!isset(deptosActivos()[$slug])) {
     http_response_code(404);
     require __DIR__ . '/404.php';
     exit;

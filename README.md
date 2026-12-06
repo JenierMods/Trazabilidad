@@ -12,16 +12,16 @@ Página de servicio de trazabilidad bovina en Nicaragua (jeniermods.com), hecha 
 - `assets/`: estilos, animaciones e imágenes.
 - `.htaccess`: direcciones bonitas, https, seguridad y caché.
 
-## Cuando le den el número de habilitación del IPSA
-En `includes/config.php`, cambie:
+## Panel privado (/panel)
+Desde `https://jeniermods.com/panel` el dueño cambia fotos, número de habilitación, WhatsApp, textos, servicios, preguntas, requisitos y departamentos, sin tocar código.
 
-    define('HABILITACION', '');
+- La primera vez pide un **código de inicio**: está en la carpeta privada `datos-traza` (al lado de `public_html`), archivo `codigo-de-inicio.txt`.
+- La contraseña se guarda cifrada en `datos-traza/clave.json`. Si la olvida, borre ese archivo y entre de nuevo al panel.
+- Los datos van en `datos-traza/contenido.json` y `datos-traza/fotos.json`. Cada cambio deja una copia en `datos-traza/copias/`.
+- Las fotos que sube el panel quedan en `fotos/` (se crea sola).
+- Si el hosting no deja crear `datos-traza`, se usa `datos/` dentro del sitio, bloqueada desde internet.
 
-por su número, por ejemplo:
-
-    define('HABILITACION', '12345');
-
-Así la página mostrará "Operador habilitado por el IPSA · N.º 12345". Mientras esté vacío, la página no dice que está habilitado.
-
-## Fotos
-Las fotos actuales son de prueba, con licencia libre (créditos en el pie de página). Para cambiarlas, reemplace los archivos de `assets/img/` con el mismo nombre y tamaño parecido.
+## Archivos del panel
+- `panel/index.php`, `panel/panel.css`, `panel/panel.js`
+- `includes/datos.php` (guardar y leer datos), `includes/panel-auth.php` (seguridad), `includes/imagen.php` (fotos), `includes/panel/` (pantallas)
+- `trabajo.php`: página con todas las fotos (`/trabajo`)

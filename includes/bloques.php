@@ -4,14 +4,14 @@ require_once __DIR__ . '/config.php';
 
 function bloqueServicios(string $lugar = ''): string {
     $h = '<section id="servicios"><div class="wrap"><div class="tit rv"><h2>Servicios' . ($lugar ? ' en ' . esc($lugar) : '') . '</h2><p>Me encargo del trabajo en el corral y del reporte en el sistema oficial.</p></div><div class="svs">';
-    foreach (SERVICIOS as $i => [$ic, $t, $d]) {
+    foreach (servicios() as $i => [$ic, $t, $d]) {
         $h .= '<div class="sv rv' . ($i === 0 ? ' dest' : '') . '"' . ($i % 3 ? ' style="transition-delay:.' . ($i % 3) . 's"' : '') . '><div class="top"></div><div class="in"><span class="ic">' . icono($ic, $i === 0 ? 28 : 26) . '</span><h3>' . esc($t) . '</h3><p>' . esc($d) . '</p></div></div>';
     }
     return $h . '</div></div></section>';
 }
 
 function bloqueNumeros(): string {
-    $n = [[17, '', 'Departamentos y regiones'], [2, '', 'Aretes oficiales por animal'], [5, '', 'Días máximo para reportar'], [count(SERVICIOS), '', 'Servicios de trazabilidad']];
+    $n = [[count(deptosActivos()), '', 'Departamentos y regiones'], [2, '', 'Aretes oficiales por animal'], [5, '', 'Días máximo para reportar'], [count(servicios()), '', 'Servicios de trazabilidad']];
     $h = '<div class="nums"><div class="wrap g">';
     foreach ($n as $i => [$num, $suf, $txt]) {
         $h .= '<div class="rv"' . ($i ? ' style="transition-delay:.' . $i . 's"' : '') . '><b data-n="' . $num . '"' . ($suf ? ' data-suf="' . $suf . '"' : '') . '>' . $num . $suf . '</b><span>' . esc($txt) . '</span></div>';
@@ -33,7 +33,7 @@ function bloquePasos(): string {
 
 function bloqueCobertura(string $actual = ''): string {
     $h = '<section id="cobertura" style="padding-top:10px"><div class="wrap"><div class="tit rv"><h2>Cobertura</h2><p>Atiendo en toda Nicaragua. Coordinamos la fecha según la zona.</p></div><div class="dps rv">';
-    foreach (DEPARTAMENTOS as $slug => [$nom]) {
+    foreach (deptosActivos() as $slug => [$nom]) {
         $h .= '<a href="/trazabilidad-bovina/' . $slug . '"' . ($slug === $actual ? ' class="on" aria-current="page"' : '') . '>' . esc($nom) . '</a>';
     }
     return $h . '</div></div></section>';
@@ -54,7 +54,7 @@ function ldPreguntas(): array {
 
 function bloqueContacto(string $municipio = ''): string {
     $ops = '';
-    foreach (SERVICIOS as $s) $ops .= '<option>' . esc($s[1]) . '</option>';
+    foreach (servicios() as $s) $ops .= '<option>' . esc($s[1]) . '</option>';
     return '<section class="ct" id="contacto"><div class="wrap g">
   <div class="rv iz"><h2>Agende su <span>visita hoy.</span></h2><p style="margin-top:12px">Llene los datos y se abre WhatsApp con su mensaje listo para enviar.</p>
     <p style="margin-top:18px"><a class="btn btn-c" href="' . esc(wa()) . '" target="_blank" rel="noopener">' . icono('wa', 18) . esc(TELEFONO_VER) . '</a></p></div>
@@ -68,7 +68,8 @@ function bloqueContacto(string $municipio = ''): string {
 }
 
 function bloqueAntes(): string {
-    $l = ['Cédula del dueño', 'Código de la finca (CUE) o documento de la propiedad', 'Matrícula de fierro', 'Cartas de venta de los animales comprados', 'Ganado reunido en el corral o la manga'];
+    $l = array_filter(array_map(fn($x) => trim((string)($x['texto'] ?? '')), contenido()['antes']));
+    if (!$l) return '';
     $h = '<section><div class="wrap foto-txt"><img class="rv iz" src="/assets/img/enchapado-manga-900.jpg" srcset="/assets/img/enchapado-manga-900.jpg 900w, /assets/img/enchapado-manga.jpg 1600w" sizes="(min-width:800px) 560px, 100vw" width="900" height="518" alt="Colocación de aretes a un bovino en la manga" loading="lazy">'
        . '<div class="rv de"><h2>Antes de la visita</h2><p style="color:var(--gris)">Con esto el trabajo en su finca es más rápido. Si le falta algo, escríbame y lo vemos juntos.</p><ul class="lst">';
     foreach ($l as $x) $h .= '<li><span class="ic">' . icono('check', 13) . '</span>' . esc($x) . '</li>';

@@ -13,8 +13,11 @@ RewriteRule ^(.*)$ https://jeniermods.com/$1 [R=301,L]
 
 # Los archivos internos no se abren desde el navegador
 RewriteRule ^includes/ - [F,L]
-# Fotos de trabajo: solo se ven las copias livianas de fotos/min
-RewriteRule ^fotos/(?!min/) - [F,L]
+# Carpeta privada (solo si el hosting no deja guardarla fuera de public_html)
+RewriteRule ^datos(/|$) - [F,L]
+# En fotos/ solo se sirven las fotos JPG que crea el panel
+RewriteCond %{REQUEST_URI} !^/fotos/(trabajo|sitio)/[a-z0-9-]+\.jpg$
+RewriteRule ^fotos/ - [F,L]
 
 # Quitar /index.php de la direccion
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
@@ -23,6 +26,7 @@ RewriteRule ^index\.php$ / [R=301,L]
 # Paginas por departamento y mapa del sitio
 RewriteRule ^trazabilidad-bovina/([a-z-]+)/?$ departamento.php?d=$1 [L,QSA]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^trabajo/?$ trabajo.php [L,QSA]
 </IfModule>
 
 <IfModule mod_headers.c>
