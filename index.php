@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/bloques.php';
 require_once __DIR__ . '/includes/galeria.php';
 $titulo = hab('Enchapador habilitado', 'Enchapador de ganado') . ' en Nicaragua | Trazabilidad bovina - Jenier';
-$descripcion = 'Enchapado de ganado con aretes oficiales, reposición y registro de nacimientos y bajas en el sistema del IPSA. ' . hab('Operador habilitado', TITULO_PROF) . ' en los 153 municipios de Nicaragua.';
+$descripcion = 'Enchapado de ganado bovino con aretes oficiales, reposición y registro de nacimientos y bajas en el sistema del IPSA. ' . hab('Operador habilitado', TITULO_PROF) . ' en los 153 municipios de Nicaragua.';
 $ruta = '/';
 $activo = 'inicio';
 $precarga = fotoPortada(0)[0];
