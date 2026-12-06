@@ -54,7 +54,7 @@ function contenidoBase(): array {
         'yo_puntos'    => ['Atención directa, sin intermediarios', 'Precio claro antes de cada visita', 'Servicio en toda Nicaragua'],
         'yo_foto'      => '',
         'portada'      => [
-            ['titulo' => 'Enchapado y trazabilidad bovina', 'linea2' => 'en toda Nicaragua', 'texto' => 'Enchapado, reposición de aretes y registro de su ganado en el sistema oficial, con técnico veterinario que llega hasta su finca.', 'foto' => ''],
+            ['titulo' => 'Enchapado de su ganado', 'linea2' => 'en toda Nicaragua', 'texto' => 'Trazabilidad bovina: coloco los aretes oficiales, repongo los perdidos y registro su ganado en el sistema del IPSA, en su finca.', 'foto' => ''],
             ['titulo' => 'Su ganado identificado', 'linea2' => 'y en regla', 'texto' => 'Coloco el par de aretes oficiales y reporto cada animal al IPSA en el plazo que pide la norma.', 'foto' => ''],
         ],
         'servicios' => [

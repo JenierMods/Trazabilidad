@@ -64,7 +64,7 @@ $negocio = [
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="hd"><div class="wrap">
-  <a class="marca" href="/" title="Ir al inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
+  <a class="marca" href="/" title="Ir al inicio"><?= logo() ?><span><b>Trazabilidad Bovina</b><small>Jenier Alvarado</small></span></a>
   <div class="hd-info">
     <div><span class="ic"><?= icono('lugar', 18) ?></span><span><b>Toda Nicaragua</b>Visitas a su finca</span></div>
     <div><span class="ic"><?= icono('birrete', 18) ?></span><span><b><?= esc(TITULO_PROF) ?></b>Trazabilidad bovina</span></div>

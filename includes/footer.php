@@ -4,7 +4,7 @@
 <footer><div class="wrap">
   <div class="g">
     <div>
-      <a class="marca" href="/"><?= logo(44) ?><span><b style="font-size:1.1rem">Jenier</b><small>Trazabilidad Bovina</small></span></a>
+      <a class="marca" href="/"><?= logo(44) ?><span><b style="font-size:1.1rem">Trazabilidad Bovina</b><small>Jenier Alvarado</small></span></a>
       <p style="margin-top:12px"><?= esc(NOMBRE) ?>, <?= esc(mb_strtolower(TITULO_PROF)) ?>. <?= hab('Operador de trazabilidad bovina habilitado por el IPSA (N.º ' . esc(HABILITACION) . ')', 'Servicio de trazabilidad bovina') ?>, con atención en toda Nicaragua.</p>
     </div>
     <div><h2>Servicios</h2><ul><?php foreach (array_slice(servicios(), 0, 5) as $s): ?><li><a href="/#servicios"><?= esc($s[1]) ?></a></li><?php endforeach; ?></ul></div>
