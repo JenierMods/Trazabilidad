@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /includes/
+Disallow: /panel/
 
 Sitemap: https://jeniermods.com/sitemap.xml

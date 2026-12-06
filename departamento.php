@@ -13,8 +13,11 @@ if (!isset(deptosActivos()[$slug])) {
 $es_region = strpos($slug, 'costa-caribe') === 0;
 $en = $es_region ? 'en la ' . $depto : 'en ' . $depto;
 
-$titulo = 'Trazabilidad bovina ' . $en . ' | Enchapado de ganado';
-$descripcion = 'Enchapado de ganado, reposición de aretes y registro de nacimientos y bajas ' . $en . ', Nicaragua. Visitas a su finca desde ' . $cabecera . ' hasta las comunidades.';
+$de = $es_region ? 'la ' . $depto : $depto;
+$munis = MUNICIPIOS[$slug];
+$clave = MUNICIPIOS_CLAVE[$slug];
+$titulo = hab('Enchapador habilitado ', 'Enchapador de ganado ') . $en . ' | Trazabilidad bovina';
+$descripcion = 'Enchapado de ganado ' . $en . ': ' . implode(', ', $clave) . ' y sus ' . count($munis) . ' municipios. Aretes oficiales, reposición y registro de nacimientos y bajas.';
 $ruta = '/trazabilidad-bovina/' . $slug;
 $activo = 'cobertura';
 $ld = [[
@@ -22,6 +25,15 @@ $ld = [[
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => SITIO_URL . '/'],
         ['@type' => 'ListItem', 'position' => 2, 'name' => 'Trazabilidad bovina ' . $en, 'item' => SITIO_URL . $ruta],
     ],
+], [
+    '@context' => 'https://schema.org', '@type' => 'Service',
+    'name' => 'Trazabilidad bovina y enchapado de ganado ' . $en,
+    'serviceType' => 'Identificación y registro de ganado bovino (aretes oficiales)',
+    'provider' => ['@type' => 'ProfessionalService', 'name' => MARCA, 'url' => SITIO_URL . '/'],
+    'areaServed' => array_merge(
+        [['@type' => 'AdministrativeArea', 'name' => $depto . ', Nicaragua']],
+        array_map(fn($m) => ['@type' => 'City', 'name' => $m . ', ' . $depto . ', Nicaragua'], $munis)
+    ),
 ]];
 require __DIR__ . '/includes/header.php';
 ?>
@@ -29,8 +41,8 @@ require __DIR__ . '/includes/header.php';
   <img src="/assets/img/ganado-potrero-900.jpg" alt="" width="900" height="600">
   <div class="wrap">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › Cobertura › <?= esc($depto) ?></nav>
-    <h1>Trazabilidad bovina <span><?= esc($en) ?></span></h1>
-    <p>Enchapado de ganado, reposición de aretes y registro en el sistema oficial para productores de <?= esc($es_region ? 'la ' . $depto : $depto) ?>. Coordinamos la visita a su finca, desde <?= esc($cabecera) ?> hasta las comunidades.</p>
+    <h1>Enchapado y trazabilidad bovina <span><?= esc($en) ?></span></h1>
+    <p>Aretes oficiales, reposición y registro en el sistema del IPSA para productores de <?= esc(listaY(array_merge($clave, ['todo ' . $de]))) ?>. Coordinamos la visita a su finca, hasta las comunidades.</p>
     <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
       <a class="btn btn-c" href="<?= esc(wa('Hola, tengo una finca ' . $en . ' y quiero información sobre la trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener"><?= icono('wa', 18) ?>Agendar por WhatsApp</a>
       <a class="btn btn-v" href="#servicios">Ver servicios</a>
@@ -40,10 +52,15 @@ require __DIR__ . '/includes/header.php';
 
 <section style="padding-bottom:20px"><div class="wrap texto rv">
   <p>Si su ganado se va a vender o movilizar, la norma pide que cada animal lleve el par de aretes oficiales y esté registrado en el sistema nacional de trazabilidad del IPSA. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
-  <p>Atiendo fincas <?= esc($en) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
+  <p>Como enchapador<?= hab(' habilitado', '') ?>, atiendo fincas en todo <?= esc($de) ?>. Si hay varias fincas cercanas, se organiza una sola visita y el trabajo sale más rápido para todos.</p>
 </div></section>
 
-<?= bloqueServicios($es_region ? 'la ' . $depto : $depto) ?>
+<section class="munis-sec" id="municipios"><div class="wrap">
+  <div class="tit rv"><h2>Municipios que atiendo <?= esc($en) ?></h2><p>Llego a la finca en cualquiera de los <?= count($munis) ?> municipios y sus comarcas. Si su comunidad no aparece, escríbame igual.</p></div>
+  <ul class="dps munis rv"><?php foreach ($munis as $m): ?><li><span><?= esc($m) ?></span></li><?php endforeach; ?></ul>
+</div></section>
+
+<?= bloqueServicios($de) ?>
 <?= bloquePasos() ?>
 <?= bloqueAntes() ?>
 <?= bloqueCobertura($slug) ?>

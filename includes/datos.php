@@ -69,11 +69,12 @@ function contenidoBase(): array {
             ['pregunta' => '¿Por qué tengo que enchapar mi ganado?', 'respuesta' => 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
             ['pregunta' => '¿Qué pasa si mi animal perdió un arete?', 'respuesta' => 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos y no se puede comprobar cuál era su número, se identifica como animal nuevo.'],
             ['pregunta' => '¿Cuánto cuesta el servicio?', 'respuesta' => 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
-            ['pregunta' => '¿Atiende en mi departamento?', 'respuesta' => 'Sí, atiendo en toda Nicaragua. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
+            ['pregunta' => '¿Atiende en mi municipio?', 'respuesta' => 'Sí, atiendo en los 153 municipios de Nicaragua, también en las comarcas. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
             ['pregunta' => '¿Usted es del IPSA?', 'respuesta' => 'No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.'],
         ],
         'antes' => [['texto' => 'Cédula del dueño'], ['texto' => 'Código de la finca (CUE) o documento de la propiedad'], ['texto' => 'Matrícula de fierro'], ['texto' => 'Cartas de venta de los animales comprados'], ['texto' => 'Ganado reunido en el corral o la manga']],
         'deptos_off' => [],
+        'google_verif' => '',
     ];
 }
 

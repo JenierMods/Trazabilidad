@@ -209,3 +209,22 @@ details p{color:var(--gris);padding-bottom:16px;font-size:.94rem}
 .paginas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
 .paginas a{min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid var(--v);color:var(--v);font-weight:700;text-decoration:none}
 .paginas a.on{background:var(--v);color:#fff}
+/* Municipios */
+.munis-sec{padding-bottom:10px}
+ul.munis{list-style:none;padding:0}
+.bmun{max-width:520px;margin:30px auto 0;text-align:center}
+.bmun label{display:block;font-weight:800;color:var(--v);margin-bottom:8px}
+.bmun input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #cfdcc9;border-radius:8px;background:#fff}
+.bmun input:focus{outline:2px solid var(--v);outline-offset:1px}
+.bmun-r{margin-top:8px;text-align:left}
+.bmun-r p{font-size:.92rem;color:var(--gris);text-align:center;padding:6px 0}
+.bmun-r p a{color:var(--v);font-weight:700}
+.bmun-i{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e2ebdf;border-radius:8px;margin-top:6px;background:#fff;color:#26332a}
+.bmun-i span{font-size:.84rem;color:var(--v);font-weight:700;white-space:nowrap}
+.bmun-i:hover{border-color:var(--v)}
+.munis-todos{max-width:900px;margin:18px auto 0}
+.munis-todos summary{cursor:pointer;text-align:center;font-weight:700;color:var(--v);padding:8px}
+.munis-todos .mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 24px;padding:14px 4px 0}
+.munis-todos h3{font-size:.95rem;margin-bottom:3px}
+.munis-todos h3 a{color:var(--v)}
+.munis-todos p{font-size:.86rem;color:var(--gris);line-height:1.5}

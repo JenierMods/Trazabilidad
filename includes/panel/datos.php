@@ -5,5 +5,7 @@
   <label>WhatsApp (con 505 adelante)<input name="whatsapp" inputmode="numeric" maxlength="20" value="<?= esc($c['whatsapp']) ?>" required><span class="ayuda">Ejemplo: 50588887777. A este número llegan los mensajes de la página.</span></label>
   <label>Teléfono como se muestra<input name="telefono_ver" maxlength="30" value="<?= esc($c['telefono_ver']) ?>" required></label>
   <label>Su título<input name="titulo_prof" maxlength="60" value="<?= esc($c['titulo_prof']) ?>" required><span class="ayuda">Ejemplo: Técnico veterinario, Médico veterinario.</span></label>
+  <hr>
+  <label>Código de Google Search Console<input name="google_verif" maxlength="300" value="<?= esc($c['google_verif']) ?>" autocomplete="off"><span class="ayuda">Opcional. Pegue aquí la etiqueta “meta” que le da Google para comprobar que la página es suya.</span></label>
   <button class="btn">Guardar cambios</button>
 </form>

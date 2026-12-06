@@ -17,7 +17,10 @@ $negocio = [
     'telephone' => '+' . WHATSAPP,
     'image' => $og_img,
     'logo' => SITIO_URL . '/favicon-192.png',
-    'areaServed' => ['@type' => 'Country', 'name' => 'Nicaragua'],
+    'areaServed' => array_merge([['@type' => 'Country', 'name' => 'Nicaragua']],
+        array_map(fn($d) => ['@type' => 'AdministrativeArea', 'name' => $d[0] . ', Nicaragua'], array_values(deptosActivos()))),
+    'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Servicios de trazabilidad bovina', 'itemListElement' =>
+        array_map(fn($x) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $x[1], 'description' => $x[2]]], servicios())],
     'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => TITULO_PROF, 'image' => SITIO_URL . fotoYo()[1]],
 ];
 ?><!doctype html>
@@ -28,6 +31,7 @@ $negocio = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= esc($titulo) ?></title>
 <meta name="description" content="<?= esc($descripcion) ?>">
+<?php if (contenido()['google_verif'] !== ''): ?><meta name="google-site-verification" content="<?= esc(contenido()['google_verif']) ?>"><?php endif; ?>
 <link rel="canonical" href="<?= esc($canonical) ?>">
 <?php if (!empty($noindex) || HAB_PRUEBA): ?><meta name="robots" content="noindex, follow"><?php endif; ?>
 <meta name="theme-color" content="#2e7d32">

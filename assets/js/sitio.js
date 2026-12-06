@@ -100,3 +100,41 @@
   });
   d.addEventListener('click', function () { d.close(); });
 })();
+
+// Buscador de municipio (pagina de inicio)
+(function () {
+  var inp = document.getElementById('bmun');
+  if (!inp) return;
+  var res = document.getElementById('bmun-r');
+  var norm = function (t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+  var datos = [];
+  document.querySelectorAll('.munis-todos .mt > div').forEach(function (b) {
+    var a = b.querySelector('a');
+    b.querySelector('p').textContent.split(', ').forEach(function (m) {
+      datos.push({ m: m, n: norm(m), d: a.textContent, u: a.getAttribute('href') });
+    });
+  });
+  var el = function (tag, txt, cls) { var x = document.createElement(tag); if (txt) x.textContent = txt; if (cls) x.className = cls; return x; };
+  inp.addEventListener('input', function () {
+    var q = norm(inp.value);
+    res.textContent = '';
+    if (q.length < 2) return;
+    var hay = datos.filter(function (x) { return x.n.indexOf(q) !== -1; })
+      .sort(function (a, b) { return (b.n.indexOf(q) === 0) - (a.n.indexOf(q) === 0); }).slice(0, 6);
+    if (!hay.length) {
+      var p = el('p', 'No lo encontré en la lista, pero atiendo en toda Nicaragua. ');
+      var w = el('a', 'Escríbame por WhatsApp');
+      w.href = inp.getAttribute('data-wa') + encodeURIComponent(inp.value.trim());
+      w.target = '_blank'; w.rel = 'noopener';
+      p.appendChild(w); res.appendChild(p);
+      return;
+    }
+    hay.forEach(function (x) {
+      var a = el('a', '', 'bmun-i');
+      a.href = x.u;
+      a.appendChild(el('b', x.m));
+      a.appendChild(el('span', 'Sí atiendo · ' + x.d + ' ›'));
+      res.appendChild(a);
+    });
+  });
+})();

@@ -36,7 +36,20 @@ function bloqueCobertura(string $actual = ''): string {
     foreach (deptosActivos() as $slug => [$nom]) {
         $h .= '<a href="/trazabilidad-bovina/' . $slug . '"' . ($slug === $actual ? ' class="on" aria-current="page"' : '') . '>' . esc($nom) . '</a>';
     }
-    return $h . '</div></div></section>';
+    $h .= '</div>';
+    if ($actual === '') {
+        // Buscador de municipio y la lista completa (Google tambien la lee)
+        $total = 0; $lista = '';
+        foreach (deptosActivos() as $slug => [$nom]) {
+            $total += count(MUNICIPIOS[$slug]);
+            $lista .= '<div><h3><a href="/trazabilidad-bovina/' . $slug . '">' . esc($nom) . '</a></h3><p>' . esc(implode(', ', MUNICIPIOS[$slug])) . '</p></div>';
+        }
+        $h .= '<div class="bmun rv"><label for="bmun">¿Llego a su municipio? Escriba el nombre</label>'
+            . '<input id="bmun" type="search" autocomplete="off" placeholder="Ej.: Río Blanco, Siuna, Paiwas" data-wa="' . esc(wa('Hola, ¿atiende en mi municipio? Mi finca está en ')) . '">'
+            . '<div id="bmun-r" class="bmun-r" aria-live="polite"></div></div>'
+            . '<details class="munis-todos rv"><summary>Ver los ' . $total . ' municipios donde atiendo</summary><div class="mt">' . $lista . '</div></details>';
+    }
+    return $h . '</div></section>';
 }
 
 function bloquePreguntas(): string {

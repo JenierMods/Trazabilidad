@@ -107,7 +107,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (strlen($wa) < 8 || strlen($wa) > 15) { $error = 'Revise el número de WhatsApp (con 505 adelante, por ejemplo 50588887777).'; break; }
         $tel = limpio($_POST['telefono_ver'] ?? '', 30); $tit = limpio($_POST['titulo_prof'] ?? '', 60);
         if ($tel === '' || $tit === '') { $error = 'El teléfono y el título no pueden quedar vacíos.'; break; }
-        cambiar(function (&$c) use ($hab, $wa, $tel, $tit) {
+        // Acepta el codigo solo o la etiqueta completa que da Google
+        $gv = trim(pstr('google_verif'));
+        if (preg_match('/content=["\']([^"\']+)/', $gv, $m)) $gv = $m[1];
+        if ($gv !== '' && !preg_match('/^[A-Za-z0-9_-]{10,100}$/', $gv)) { $error = 'El código de Google no es válido. Copie solo el código o la etiqueta completa que le da Search Console.'; break; }
+        cambiar(function (&$c) use ($hab, $wa, $tel, $tit, $gv) {
+            $c['google_verif'] = $gv;
             $c['habilitacion'] = $hab; $c['hab_prueba'] = !empty($_POST['hab_prueba']);
             $c['whatsapp'] = $wa; $c['telefono_ver'] = $tel; $c['titulo_prof'] = $tit;
         }) ? ir('datos', 'guardado') : $error = 'No se pudo guardar.';

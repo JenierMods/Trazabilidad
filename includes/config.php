@@ -54,6 +54,53 @@ const DEPARTAMENTOS = [
     'costa-caribe-sur'   => ['Costa Caribe Sur', 'Bluefields'],
 ];
 
+// Los 153 municipios de Nicaragua por departamento o region (para que Google
+// encuentre la pagina cuando buscan el servicio en su municipio)
+const MUNICIPIOS = [
+    'boaco'              => ['Boaco', 'Camoapa', 'San José de los Remates', 'San Lorenzo', 'Santa Lucía', 'Teustepe'],
+    'carazo'             => ['Jinotepe', 'Diriamba', 'Dolores', 'El Rosario', 'La Conquista', 'La Paz de Carazo', 'San Marcos', 'Santa Teresa'],
+    'chinandega'         => ['Chinandega', 'Chichigalpa', 'Cinco Pinos', 'Corinto', 'El Realejo', 'El Viejo', 'Posoltega', 'Puerto Morazán', 'San Francisco del Norte', 'San Pedro del Norte', 'Santo Tomás del Norte', 'Somotillo', 'Villanueva'],
+    'chontales'          => ['Juigalpa', 'Acoyapa', 'Comalapa', 'Cuapa', 'El Coral', 'La Libertad', 'San Pedro de Lóvago', 'Santo Domingo', 'Santo Tomás', 'Villa Sandino'],
+    'esteli'             => ['Estelí', 'Condega', 'La Trinidad', 'Pueblo Nuevo', 'San Juan de Limay', 'San Nicolás'],
+    'granada'            => ['Granada', 'Diriá', 'Diriomo', 'Nandaime'],
+    'jinotega'           => ['Jinotega', 'El Cuá', 'La Concordia', 'San José de Bocay', 'San Rafael del Norte', 'San Sebastián de Yalí', 'Santa María de Pantasma', 'Wiwilí de Jinotega'],
+    'leon'               => ['León', 'Achuapa', 'El Jicaral', 'El Sauce', 'La Paz Centro', 'Larreynaga (Malpaisillo)', 'Nagarote', 'Quezalguaque', 'Santa Rosa del Peñón', 'Telica'],
+    'madriz'             => ['Somoto', 'Las Sabanas', 'Palacagüina', 'San José de Cusmapa', 'San Juan de Río Coco', 'San Lucas', 'Telpaneca', 'Totogalpa', 'Yalagüina'],
+    'managua'            => ['Managua', 'Ciudad Sandino', 'El Crucero', 'Mateare', 'San Francisco Libre', 'San Rafael del Sur', 'Ticuantepe', 'Tipitapa', 'Villa El Carmen'],
+    'masaya'             => ['Masaya', 'Catarina', 'La Concepción', 'Masatepe', 'Nandasmo', 'Nindirí', 'Niquinohomo', 'San Juan de Oriente', 'Tisma'],
+    'matagalpa'          => ['Matagalpa', 'Ciudad Darío', 'El Tuma-La Dalia', 'Esquipulas', 'Matiguás', 'Muy Muy', 'Rancho Grande', 'Río Blanco', 'San Dionisio', 'San Isidro', 'San Ramón', 'Sébaco', 'Terrabona'],
+    'nueva-segovia'      => ['Ocotal', 'Ciudad Antigua', 'Dipilto', 'El Jícaro', 'Jalapa', 'Macuelizo', 'Mozonte', 'Murra', 'Quilalí', 'San Fernando', 'Santa María', 'Wiwilí de Nueva Segovia'],
+    'rio-san-juan'       => ['San Carlos', 'El Almendro', 'El Castillo', 'Morrito', 'San Juan de Nicaragua', 'San Miguelito'],
+    'rivas'              => ['Rivas', 'Altagracia', 'Belén', 'Buenos Aires', 'Cárdenas', 'Moyogalpa', 'Potosí', 'San Jorge', 'San Juan del Sur', 'Tola'],
+    'costa-caribe-norte' => ['Bilwi (Puerto Cabezas)', 'Bonanza', 'Mulukukú', 'Prinzapolka', 'Rosita', 'Siuna', 'Waslala', 'Waspam'],
+    'costa-caribe-sur'   => ['Bluefields', 'Corn Island', 'Desembocadura de Río Grande', 'El Ayote', 'El Rama', 'El Tortuguero', 'Kukra Hill', 'La Cruz de Río Grande', 'Laguna de Perlas', 'Muelle de los Bueyes', 'Nueva Guinea', 'Paiwas'],
+];
+
+// Municipios mas ganaderos de cada zona: se nombran primero en el titulo y la descripcion
+const MUNICIPIOS_CLAVE = [
+    'boaco' => ['Camoapa', 'Boaco', 'Teustepe', 'San Lorenzo'],
+    'carazo' => ['Jinotepe', 'Diriamba', 'Santa Teresa', 'La Conquista'],
+    'chinandega' => ['Villanueva', 'Somotillo', 'El Viejo', 'San Pedro del Norte'],
+    'chontales' => ['Juigalpa', 'Acoyapa', 'Santo Tomás', 'Villa Sandino'],
+    'esteli' => ['Estelí', 'Condega', 'San Juan de Limay', 'La Trinidad'],
+    'granada' => ['Nandaime', 'Granada', 'Diriomo', 'Diriá'],
+    'jinotega' => ['San José de Bocay', 'El Cuá', 'Wiwilí', 'Pantasma'],
+    'leon' => ['El Sauce', 'Achuapa', 'Malpaisillo', 'Nagarote'],
+    'madriz' => ['Somoto', 'San Juan de Río Coco', 'Telpaneca', 'Palacagüina'],
+    'managua' => ['Tipitapa', 'San Francisco Libre', 'Villa El Carmen', 'San Rafael del Sur'],
+    'masaya' => ['Tisma', 'Masaya', 'Nindirí', 'Masatepe'],
+    'matagalpa' => ['Río Blanco', 'Matiguás', 'Muy Muy', 'El Tuma-La Dalia'],
+    'nueva-segovia' => ['Jalapa', 'Quilalí', 'Wiwilí', 'El Jícaro'],
+    'rio-san-juan' => ['San Carlos', 'El Almendro', 'San Miguelito', 'El Castillo'],
+    'rivas' => ['Rivas', 'Cárdenas', 'Tola', 'Belén'],
+    'costa-caribe-norte' => ['Siuna', 'Mulukukú', 'Waslala', 'Rosita'],
+    'costa-caribe-sur' => ['Nueva Guinea', 'Paiwas', 'El Rama', 'Muelle de los Bueyes'],
+];
+
+function listaY(array $a): string {
+    return count($a) > 1 ? implode(', ', array_slice($a, 0, -1)) . ' y ' . end($a) : implode('', $a);
+}
+
 // Iconos que se pueden escoger para un servicio
 const ICONOS_SERVICIO = ['arete' => 'Arete', 'repone' => 'Reponer', 'mas' => 'Agregar', 'menos' => 'Quitar', 'finca' => 'Finca', 'traspaso' => 'Traslado', 'escudo' => 'Escudo', 'lugar' => 'Lugar', 'check' => 'Visto'];
 
