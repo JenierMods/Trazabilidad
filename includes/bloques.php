@@ -40,6 +40,7 @@ function bloqueCobertura(string $actual = ''): string {
 }
 
 function bloquePreguntas(): string {
+    if (!preguntas()) return '';
     $h = '<section id="preguntas" style="background:var(--fondo)"><div class="wrap"><div class="tit rv"><h2>Preguntas frecuentes</h2></div><div class="faq rv">';
     foreach (preguntas() as $i => [$q, $a]) {
         $h .= '<details' . ($i === 0 ? ' open' : '') . '><summary>' . esc($q) . '</summary><p>' . esc($a) . '</p></details>';

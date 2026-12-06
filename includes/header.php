@@ -77,7 +77,8 @@ $negocio = [
   <a href="/#servicios">Servicios</a>
   <a href="/#como">Cómo funciona</a>
   <a href="/#cobertura"<?= $activo === 'cobertura' ? ' class="on" aria-current="page"' : '' ?>>Cobertura</a>
-  <a href="/#preguntas">Preguntas</a>
+  <?php if (fotosLista()): ?><a href="/#trabajo">Mi trabajo</a><?php endif; ?>
+  <?php if (preguntas()): ?><a href="/#preguntas">Preguntas</a><?php endif; ?>
   <a href="/#contacto">Contacto</a>
   <a class="wa" href="<?= esc(wa('Hola, quiero agendar una visita para trazabilidad de mi ganado.')) ?>" target="_blank" rel="noopener">Agendar visita</a>
 </div></nav>

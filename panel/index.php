@@ -23,6 +23,9 @@ const LISTAS = [
         'res' => ['texto', null]],
 ];
 
+// Lee un campo del formulario solo si es texto
+function pstr(string $k): string { $v = $_POST[$k] ?? ''; return is_string($v) ? $v : ''; }
+
 function limpio($v, int $max): string {
     $v = is_string($v) ? $v : '';
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
@@ -64,10 +67,10 @@ if (!claveCreada()) {
     $codigo = codigoInicio();
     if ($acc === 'crear') {
         if (($r = bloqueoRestante()) > 0) $error = 'Demasiados intentos. Espere ' . ceil($r / 60) . ' minutos.';
-        elseif (!hash_equals($codigo, strtoupper(trim((string)($_POST['codigo'] ?? ''))))) { registrarIntento(false); $error = 'El código de inicio no es correcto.'; }
-        elseif ($e = claveValida((string)($_POST['clave'] ?? ''))) $error = $e;
-        elseif (($_POST['clave'] ?? '') !== ($_POST['clave2'] ?? '')) $error = 'Las dos contraseñas no son iguales.';
-        elseif (!guardarClave((string)$_POST['clave'])) $error = 'No se pudo guardar. Revise que la carpeta privada se pueda escribir.';
+        elseif (!hash_equals($codigo, strtoupper(trim(pstr('codigo'))))) { registrarIntento(false); $error = 'El código de inicio no es correcto.'; }
+        elseif ($e = claveValida(pstr('clave'))) $error = $e;
+        elseif (pstr('clave') !== pstr('clave2')) $error = 'Las dos contraseñas no son iguales.';
+        elseif (!guardarClave(pstr('clave'))) $error = 'No se pudo guardar. Revise que la carpeta privada se pueda escribir.';
         else { borrarCodigoInicio(); registrarIntento(true); iniciarSesion(true); ir('', 'bienvenida'); }
     }
     vista('crear', compact('error'));
@@ -78,7 +81,7 @@ if (!sesionActual()) {
     if ($ajax) json(['error' => 'Su sesión se cerró. Vuelva a entrar.'], 401);
     if ($acc === 'entrar') {
         if (($r = bloqueoRestante()) > 0) $error = 'Demasiados intentos. Espere ' . ceil($r / 60) . ' minutos.';
-        elseif (!claveCorrecta((string)($_POST['clave'] ?? ''))) {
+        elseif (!claveCorrecta(pstr('clave'))) {
             registrarIntento(false);
             $error = ($r = bloqueoRestante()) > 0 ? 'Demasiados intentos. Espere ' . ceil($r / 60) . ' minutos.' : 'Contraseña incorrecta.';
         } else { registrarIntento(true); iniciarSesion(!empty($_POST['recordar'])); ir(''); }
@@ -99,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     case 'datos':
         $hab = limpio($_POST['habilitacion'] ?? '', 30);
-        $wa = preg_replace('/\D/', '', (string)($_POST['whatsapp'] ?? ''));
+        $wa = preg_replace('/\D/', '', pstr('whatsapp'));
         if ($hab !== '' && !preg_match('/^[A-Za-z0-9 .\/-]+$/', $hab)) { $error = 'El número de habilitación solo puede tener letras, números y guiones.'; break; }
         if (strlen($wa) < 8 || strlen($wa) > 15) { $error = 'Revise el número de WhatsApp (con 505 adelante, por ejemplo 50588887777).'; break; }
         $tel = limpio($_POST['telefono_ver'] ?? '', 30); $tit = limpio($_POST['titulo_prof'] ?? '', 60);
@@ -112,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     case 'yo':
         $txt = limpio($_POST['yo_texto'] ?? '', 600);
-        $pts = array_slice(array_values(array_filter(array_map(fn($x) => limpio($x, 100), preg_split('/\R/', (string)($_POST['yo_puntos'] ?? '')) ?: []))), 0, 8);
+        $pts = array_slice(array_values(array_filter(array_map(fn($x) => limpio($x, 100), preg_split('/\R/', pstr('yo_puntos')) ?: []))), 0, 8);
         if ($txt === '') { $error = 'El texto no puede quedar vacío.'; break; }
         cambiar(function (&$c) use ($txt, $pts) { $c['yo_texto'] = $txt; $c['yo_puntos'] = $pts; }) ? ir('yo', 'guardado') : $error = 'No se pudo guardar.';
         break;
@@ -159,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         json(['ok' => true, 'id' => $id]);
 
     case 'borrar_foto':
-        $id = (string)($_POST['id'] ?? '');
+        $id = pstr('id');
         if (preg_match('/^[a-f0-9]{12}$/', $id)) {
             conCandado(function () use ($id) {
                 escribirJson('fotos.json', array_values(array_filter(fotosLista(), fn($f) => $f['id'] !== $id)));
@@ -169,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ir('fotos', 'borrada');
 
     case 'nota_foto':
-        $id = (string)($_POST['id'] ?? ''); $nota = limpio($_POST['nota'] ?? '', 120);
+        $id = pstr('id'); $nota = limpio($_POST['nota'] ?? '', 120);
         conCandado(function () use ($id, $nota) {
             $l = fotosLista();
             foreach ($l as &$f) if ($f['id'] === $id) $f['nota'] = $nota;
@@ -180,16 +183,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     case 'lista_guardar':
     case 'lista_mover':
     case 'lista_quitar':
-        $tipo = (string)($_POST['lista'] ?? '');
+        $tipo = pstr('lista');
         if (!isset(LISTAS[$tipo])) break;
         $def = LISTAS[$tipo];
         $l = contenido()[$tipo];
-        $n = $_POST['n'] ?? '';
+        $n = pstr('n');
         $idx = ctype_digit((string)$n) && isset($l[(int)$n]) ? (int)$n : null;
         if ($acc === 'lista_guardar') {
             $item = [];
             foreach ($def['campos'] as $k => [$et, $max, $tipoC]) {
-                $item[$k] = $tipoC === 'select' ? (isset(ICONOS_SERVICIO[$_POST[$k] ?? '']) ? $_POST[$k] : 'arete') : limpio($_POST[$k] ?? '', $max);
+                $item[$k] = $tipoC === 'select' ? (isset(ICONOS_SERVICIO[pstr($k)]) ? pstr($k) : 'arete') : limpio($_POST[$k] ?? '', $max);
                 if ($tipoC !== 'select' && $item[$k] === '') { $error = 'Llene todos los campos.'; break 2; }
             }
             if ($idx === null) { if (count($l) >= $def['max']) { $error = 'Llegó al máximo de ' . $def['max'] . '.'; break; } $l[] = $item; }
@@ -205,28 +208,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         break;
 
     case 'cobertura':
-        $on = array_intersect(array_keys(DEPARTAMENTOS), (array)($_POST['d'] ?? []));
+        $on = array_intersect(array_keys(DEPARTAMENTOS), array_filter((array)($_POST['d'] ?? []), 'is_string'));
         if (!$on) { $error = 'Deje al menos un departamento.'; break; }
         cambiar(function (&$c) use ($on) { $c['deptos_off'] = array_values(array_diff(array_keys(DEPARTAMENTOS), $on)); }) ? ir('cobertura', 'guardado') : $error = 'No se pudo guardar.';
         break;
 
     case 'clave':
         if (($r = bloqueoRestante()) > 0) { $error = 'Demasiados intentos. Espere ' . ceil($r / 60) . ' minutos.'; break; }
-        if (!claveCorrecta((string)($_POST['actual'] ?? ''))) { registrarIntento(false); $error = 'La contraseña actual no es correcta.'; break; }
-        if ($e = claveValida((string)($_POST['clave'] ?? ''))) { $error = $e; break; }
-        if (($_POST['clave'] ?? '') !== ($_POST['clave2'] ?? '')) { $error = 'Las dos contraseñas nuevas no son iguales.'; break; }
-        if (!guardarClave((string)$_POST['clave'])) { $error = 'No se pudo guardar.'; break; }
+        if (!claveCorrecta(pstr('actual'))) { registrarIntento(false); $error = 'La contraseña actual no es correcta.'; break; }
+        if ($e = claveValida(pstr('clave'))) { $error = $e; break; }
+        if (pstr('clave') !== pstr('clave2')) { $error = 'Las dos contraseñas nuevas no son iguales.'; break; }
+        if (!guardarClave(pstr('clave'))) { $error = 'No se pudo guardar.'; break; }
         cerrarSesion(true);          // cierra el panel en todos los telefonos
         iniciarSesion(true);
         ir('', 'clave');
 
     case 'restaurar':
-        $a = (string)($_POST['copia'] ?? '');
+        $a = pstr('copia');
         $f = datosDir() . '/copias/' . $a;
         if (!preg_match('/^contenido-\d{8}-\d{6}-[a-f0-9]{4}\.json$/', $a) || !is_file($f)) { $error = 'No se encontró esa copia.'; break; }
         $d = json_decode((string)file_get_contents($f), true);
         if (!is_array($d)) { $error = 'Esa copia está dañada.'; break; }
-        guardarContenido(array_replace(contenidoBase(), $d)) ? ir('copias', 'restaurada') : $error = 'No se pudo restaurar.';
+        $d = array_replace(contenidoBase(), $d);
+        $act = contenido();
+        $d['yo_foto'] = $act['yo_foto'];                       // las fotos se quedan como estan
+        foreach ([0, 1] as $i) $d['portada'][$i]['foto'] = $act['portada'][$i]['foto'] ?? '';
+        guardarContenido($d) ? ir('copias', 'restaurada') : $error = 'No se pudo restaurar.';
         break;
     }
     if ($ajax) json(['error' => $error ?: 'Acción no válida.'], 400);
@@ -239,7 +246,7 @@ function vista(string $s, array $v): void {
     $error = $v['error'] ?? '';
     $oks = ['guardado' => 'Cambios guardados. Ya se ven en su página.', 'borrada' => 'Foto borrada.', 'restaurada' => 'Listo, la página volvió a como estaba en esa copia.',
             'clave' => 'Contraseña cambiada. Se cerró el panel en los demás teléfonos.', 'bienvenida' => 'Contraseña creada. Bienvenido a su panel.'];
-    $ok = $oks[$_GET['ok'] ?? ''] ?? '';
+    $ok = is_string($_GET['ok'] ?? null) ? ($oks[$_GET['ok']] ?? '') : '';
     $secciones = ['fotos' => 'Fotos de trabajo', 'datos' => 'Habilitación y datos', 'yo' => 'Quién lo atiende', 'portada' => 'Portada',
                   'servicios' => 'Servicios', 'preguntas' => 'Preguntas frecuentes', 'antes' => 'Antes de la visita', 'cobertura' => 'Cobertura',
                   'clave' => 'Contraseña', 'copias' => 'Copias'];

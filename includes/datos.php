@@ -14,7 +14,7 @@ function datosDir(): string {
     if ((@is_dir($fuera) || @mkdir($fuera, 0700)) && @is_writable($fuera)) return $dir = $fuera;
     $dentro = RAIZ . '/datos';
     if (!@is_dir($dentro)) @mkdir($dentro, 0700);
-    if (!is_file($dentro . '/.htaccess')) @file_put_contents($dentro . '/.htaccess', "Require all denied\nDeny from all\n");
+    if (!is_file($dentro . '/.htaccess')) @file_put_contents($dentro . '/.htaccess', "Require all denied\n");
     return $dir = $dentro;
 }
 
@@ -67,7 +67,7 @@ function contenidoBase(): array {
         ],
         'preguntas' => [
             ['pregunta' => '¿Por qué tengo que enchapar mi ganado?', 'respuesta' => 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
-            ['pregunta' => '¿Qué pasa si mi animal perdió un arete?', 'respuesta' => 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos, se le colocan aretes nuevos.'],
+            ['pregunta' => '¿Qué pasa si mi animal perdió un arete?', 'respuesta' => 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos y no se puede comprobar cuál era su número, se identifica como animal nuevo.'],
             ['pregunta' => '¿Cuánto cuesta el servicio?', 'respuesta' => 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
             ['pregunta' => '¿Atiende en mi departamento?', 'respuesta' => 'Sí, atiendo en toda Nicaragua. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
             ['pregunta' => '¿Usted es del IPSA?', 'respuesta' => 'No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.'],

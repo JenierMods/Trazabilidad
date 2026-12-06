@@ -60,3 +60,6 @@ textarea{resize:vertical;min-height:70px}
 .estado{margin-top:10px;font-size:.85rem}
 .logo-c{text-align:center;padding:50px 24px 20px}.logo-c img{height:92px;width:auto}.logo-c h1{font-size:1.3rem;margin-top:12px}.logo-c p{color:var(--gris);font-size:.85rem;margin-top:4px}
 @media(max-width:360px){.ac a,.ac button{padding:7px 6px}}
+.paginas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.paginas a{min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid var(--v);text-decoration:none;font-weight:700}
+.paginas a.on{background:var(--v);color:#fff}
