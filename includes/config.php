@@ -92,6 +92,9 @@ function icono(string $n, int $t = 26): string {
 }
 
 // Logo: circulo verde con la chapa amarilla
-function logo(int $t = 52): string {
-    return '<span class="logo" style="width:' . $t . 'px;height:' . $t . 'px"><svg width="' . (int)($t / 2) . '" height="' . (int)($t / 2) . '" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l2 6-7 12L5 9l2-6z" fill="#f9c22e"/><circle cx="12" cy="8" r="1.8" fill="#1b5e20"/></svg></span>';
+// Logo: el arete oficial de Nicaragua (bandera amarilla con boton). Los numeros
+// son de ejemplo (12345 / 6789), no son de un animal real.
+function logo(int $t = 54): string {
+    $w = (int)round($t * 617 / 815);
+    return '<img class="logo-arete" src="/assets/img/logo-arete-96.png" srcset="/assets/img/logo-arete-96.png 1x, /assets/img/logo-arete-192.png 2x" width="' . $w . '" height="' . $t . '" alt="">';
 }
