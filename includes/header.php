@@ -61,8 +61,6 @@ $negocio = [
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
-<div class="tb"><div class="wrap"><span>Servicio de trazabilidad bovina en toda Nicaragua</span></div></div>
-
 <header class="hd"><div class="wrap">
   <a class="marca" href="/" aria-label="Inicio"><?= logo() ?><span><b>Jenier</b><small>Trazabilidad Bovina</small></span></a>
   <div class="hd-info">
