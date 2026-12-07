@@ -114,6 +114,11 @@ function preguntas(): array {
     return array_map(fn($p) => [(string)($p['pregunta'] ?? ''), (string)($p['respuesta'] ?? '')], contenido()['preguntas']);
 }
 
+// Pasos de "Como funciona": [titulo, texto]
+function pasos(): array {
+    return array_map(fn($p) => [(string)($p['titulo'] ?? ''), (string)($p['texto'] ?? '')], (array)contenido()['pasos']);
+}
+
 // Departamentos que se muestran (se pueden quitar desde el panel)
 function deptosActivos(): array {
     $off = (array)contenido()['deptos_off'];
@@ -162,4 +167,11 @@ function fotoPortada(int $i): array {
     $id = (string)(contenido()['portada'][$i]['foto'] ?? '');
     if (preg_match('/^[a-f0-9]{12}$/', $id) && ($t = @getimagesize(RAIZ . "/fotos/sitio/portada-$id-1600.jpg"))) return ["/fotos/sitio/portada-$id-900.jpg", "/fotos/sitio/portada-$id-1600.jpg", $t[0], $t[1]];
     return $i === 0 ? ['/assets/img/ganado-potrero-900.jpg', '/assets/img/ganado-potrero.jpg', 1600, 1067] : ['/assets/img/enchapado-manga-900.jpg', '/assets/img/enchapado-manga.jpg', 1600, 921];
+}
+
+// Foto de "Antes de la visita": [chica, grande, ancho, alto]
+function fotoAntes(): array {
+    $id = (string)contenido()['antes_foto'];
+    if (preg_match('/^[a-f0-9]{12}$/', $id) && ($t = @getimagesize(RAIZ . "/fotos/sitio/antes-$id-1600.jpg"))) return ["/fotos/sitio/antes-$id-900.jpg", "/fotos/sitio/antes-$id-1600.jpg", $t[0], $t[1]];
+    return ['/assets/img/enchapado-manga-900.jpg', '/assets/img/enchapado-manga.jpg', 1600, 921];
 }

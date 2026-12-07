@@ -155,5 +155,5 @@ function iconoPanel(string $s): string {
     $llave = '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-3 3l3 3"/></svg>';
     $preg = '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M9 9a3 3 0 115 2.2c-1 .7-2 1.3-2 2.8M12 18h.01"/></svg>';
     return ['fotos' => $cam, 'datos' => icono('escudo', 20), 'yo' => icono('birrete', 20), 'portada' => icono('finca', 20), 'servicios' => icono('arete', 20),
-            'preguntas' => $preg, 'antes' => icono('check', 18), 'cobertura' => icono('lugar', 20), 'clave' => $llave, 'copias' => icono('repone', 20)][$s] ?? '';
+            'preguntas' => $preg, 'antes' => icono('check', 18), 'pasos' => icono('traspaso', 20), 'cobertura' => icono('lugar', 20), 'clave' => $llave, 'copias' => icono('repone', 20)][$s] ?? '';
 }

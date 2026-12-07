@@ -20,10 +20,8 @@ function bloqueNumeros(): string {
 }
 
 function bloquePasos(): string {
-    $p = [['Me escribe por WhatsApp', 'Cuántos animales tiene y dónde está su finca.'],
-          ['Coordinamos la visita', 'Acordamos el día y le confirmo el precio antes de ir.'],
-          ['Trabajo en su finca', 'Coloco los aretes y tomo los datos de cada animal.'],
-          ['Registro oficial', 'Reporto todo al sistema del IPSA en el plazo que pide la norma.']];
+    $p = pasos();
+    if (!$p) return '';
     $h = '<section id="como" style="background:var(--fondo)"><div class="wrap"><div class="tit rv"><h2>Cómo funciona</h2></div><div class="pasos">';
     foreach ($p as $i => [$t, $d]) {
         $h .= '<div class="ps rv"' . ($i ? ' style="transition-delay:.' . ($i * 12) . 's"' : '') . '><div class="n">' . ($i + 1) . '</div><h3>' . esc($t) . '</h3><p>' . esc($d) . '</p></div>';
@@ -84,7 +82,8 @@ function bloqueContacto(string $municipio = ''): string {
 function bloqueAntes(): string {
     $l = array_filter(array_map(fn($x) => trim((string)($x['texto'] ?? '')), contenido()['antes']));
     if (!$l) return '';
-    $h = '<section><div class="wrap foto-txt"><img class="rv iz" src="/assets/img/enchapado-manga-900.jpg" srcset="/assets/img/enchapado-manga-900.jpg 900w, /assets/img/enchapado-manga.jpg 1600w" sizes="(min-width:800px) 560px, 100vw" width="900" height="518" alt="Colocación de aretes a un bovino en la manga" loading="lazy">'
+    $fa = fotoAntes();
+    $h = '<section><div class="wrap foto-txt"><img class="rv iz" src="' . esc($fa[0]) . '" srcset="' . esc($fa[0]) . ' 900w, ' . esc($fa[1]) . ' 1600w" sizes="(min-width:800px) 560px, 100vw" width="' . $fa[2] . '" height="' . $fa[3] . '" alt="Colocación de aretes a un bovino en la manga" loading="lazy">'
        . '<div class="rv de"><h2>Antes de la visita</h2><p style="color:var(--gris)">Con esto el trabajo en su finca es más rápido. Si le falta algo, escríbame y lo vemos juntos.</p><ul class="lst">';
     foreach ($l as $x) $h .= '<li><span class="ic">' . icono('check', 13) . '</span>' . esc($x) . '</li>';
     return $h . '</ul></div></div></section>';

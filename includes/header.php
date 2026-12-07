@@ -78,7 +78,7 @@ $negocio = [
   <button class="nv-x ic" type="button" aria-label="Cerrar menú"><?= icono('cerrar', 22) ?></button>
   <a href="/"<?= $activo === 'inicio' ? ' class="on" aria-current="page"' : '' ?>>Inicio</a>
   <a href="/#servicios">Servicios</a>
-  <a href="/#como">Cómo funciona</a>
+  <?php if (pasos()): ?><a href="/#como">Cómo funciona</a><?php endif; ?>
   <a href="/#cobertura"<?= $activo === 'cobertura' ? ' class="on" aria-current="page"' : '' ?>>Cobertura</a>
   <?php if (fotosLista()): ?><a href="/#trabajo">Mi trabajo</a><?php endif; ?>
   <?php if (preguntas()): ?><a href="/#preguntas">Preguntas</a><?php endif; ?>

@@ -25,6 +25,9 @@ const LISTAS = [
     'preguntas' => ['titulo' => 'Preguntas frecuentes', 'max' => 15, 'min' => 0, 'nuevo' => 'Agregar pregunta',
         'campos' => ['pregunta' => ['Pregunta', 150, 'input'], 'respuesta' => ['Respuesta', 700, 'textarea']],
         'res' => ['pregunta', 'respuesta']],
+    'pasos' => ['titulo' => 'Cómo funciona', 'max' => 6, 'min' => 0, 'nuevo' => 'Agregar paso',
+        'campos' => ['titulo' => ['Paso', 60, 'input'], 'texto' => ['Explicación', 200, 'textarea']],
+        'res' => ['titulo', 'texto']],
     'antes' => ['titulo' => 'Antes de la visita', 'max' => 10, 'min' => 0, 'nuevo' => 'Agregar requisito',
         'campos' => ['texto' => ['Requisito', 120, 'input']],
         'res' => ['texto', null]],
@@ -143,15 +146,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     case 'foto_yo':
     case 'foto_portada':
+    case 'foto_antes':
         $id = bin2hex(random_bytes(6));
         $dir = fotosDir('sitio');
         $i = $acc === 'foto_portada' ? max(0, min(1, (int)($_POST['i'] ?? 0))) : 0;
-        $sal = $acc === 'foto_yo' ? ["$dir/yo-$id-800.jpg" => 1000, "$dir/yo-$id-480.jpg" => 600] : ["$dir/portada-$id-1600.jpg" => 1600, "$dir/portada-$id-900.jpg" => 900];
+        $pre = $acc === 'foto_antes' ? 'antes' : 'portada';
+        $sal = $acc === 'foto_yo' ? ["$dir/yo-$id-800.jpg" => 1000, "$dir/yo-$id-480.jpg" => 600] : ["$dir/$pre-$id-1600.jpg" => 1600, "$dir/$pre-$id-900.jpg" => 900];
         $r = recibirFoto($sal);
         if (is_string($r)) json(['error' => $r], 400);
         $viejo = '';
         cambiar(function (&$c) use ($acc, $i, $id, &$viejo) {
             if ($acc === 'foto_yo') { $viejo = $c['yo_foto']; $c['yo_foto'] = $id; }
+            elseif ($acc === 'foto_antes') { $viejo = $c['antes_foto']; $c['antes_foto'] = $id; }
             else { $viejo = $c['portada'][$i]['foto'] ?? ''; $c['portada'][$i]['foto'] = $id; }
         });
         if (preg_match('/^[a-f0-9]{12}$/', (string)$viejo)) foreach (glob($dir . '/*-' . $viejo . '-*.jpg') ?: [] as $v) @unlink($v);
@@ -244,6 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $d = array_replace(contenidoBase(), $d);
         $act = contenido();
         $d['yo_foto'] = $act['yo_foto'];                       // las fotos se quedan como estan
+        $d['antes_foto'] = $act['antes_foto'];
         foreach ([0, 1] as $i) $d['portada'][$i]['foto'] = $act['portada'][$i]['foto'] ?? '';
         guardarContenido($d) ? ir('copias', 'restaurada') : $error = 'No se pudo restaurar.';
         break;
@@ -260,7 +267,7 @@ function vista(string $s, array $v): void {
             'clave' => 'Contraseña cambiada. Se cerró el panel en los demás teléfonos.', 'bienvenida' => 'Contraseña creada. Bienvenido a su panel.'];
     $ok = is_string($_GET['ok'] ?? null) ? ($oks[$_GET['ok']] ?? '') : '';
     $secciones = ['fotos' => 'Fotos de trabajo', 'datos' => 'Habilitación y datos', 'yo' => 'Quién lo atiende', 'portada' => 'Portada',
-                  'servicios' => 'Servicios', 'preguntas' => 'Preguntas frecuentes', 'antes' => 'Antes de la visita', 'cobertura' => 'Cobertura',
+                  'servicios' => 'Servicios', 'pasos' => 'Cómo funciona', 'preguntas' => 'Preguntas frecuentes', 'antes' => 'Antes de la visita', 'cobertura' => 'Cobertura',
                   'clave' => 'Contraseña', 'copias' => 'Copias'];
     $adentro = !in_array($s, ['crear', 'entrar'], true);
     if ($adentro && $s !== '' && !isset($secciones[$s])) $s = '';

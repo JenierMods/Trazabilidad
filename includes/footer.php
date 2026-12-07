@@ -15,7 +15,7 @@
     </ul></div>
   </div>
   <p class="aviso">Servicio independiente<?= hab(' de un operador habilitado por el', ', no pertenece al') ?> Instituto de Protección y Sanidad Agropecuaria (IPSA). Esta página no es del IPSA.</p>
-  <p class="aviso" style="border:0;margin-top:6px;padding-top:0">Fotos: ganado Brahman, Bernard Gagnon (dominio público, CC0) · Enchapado en manga, Loren Kerns (<a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener license">CC BY 2.0</a>), recortada. · © <?= date('Y') ?> <?= esc(NOMBRE) ?></p>
+  <p class="aviso" style="border:0;margin-top:6px;padding-top:0">Fotos: ganado Brahman, Bernard Gagnon (dominio público, CC0)<?php if (strpos(fotoPortada(1)[0], '/assets/') === 0 || strpos(fotoAntes()[0], '/assets/') === 0): ?> · Enchapado en manga, Loren Kerns (<a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener license">CC BY 2.0</a>), recortada<?php endif; ?>. · © <?= date('Y') ?> <?= esc(NOMBRE) ?></p>
 </div></footer>
 
 <a class="flot" href="<?= esc(wa()) ?>" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><?= icono('wa', 32) ?></a>

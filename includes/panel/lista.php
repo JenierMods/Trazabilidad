@@ -23,8 +23,15 @@ $editando = $e === 'nuevo' || (is_string($e) && ctype_digit($e) && isset($l[(int
   <a class="btn o mt" href="/panel/?s=<?= esc($tipo) ?>">Cancelar</a>
 </form>
 <?php else: ?>
+<?php if ($tipo === 'antes'): $fa = fotoAntes(); ?>
+<div class="card centro">
+  <img class="portada-foto" src="<?= esc($fa[0]) ?>" alt="" width="400" height="225">
+  <label class="btn o mt subir-una" data-accion="foto_antes">Cambiar la foto de esta sección<input type="file" accept="image/*" hidden></label>
+  <div class="estado" hidden></div>
+</div>
+<?php endif; ?>
 <div class="card">
-<?php if (!$l): ?><p class="ayuda">No hay ninguno.<?= $tipo === 'antes' ? ' La sección no se muestra en la página.' : '' ?></p><?php endif; ?>
+<?php if (!$l): ?><p class="ayuda">No hay ninguno.<?= $tipo === 'antes' ? ' La sección no se muestra en la página.' : ($tipo === 'pasos' ? ' La sección “Cómo funciona” no se muestra en la página.' : '') ?></p><?php endif; ?>
 <?php foreach ($l as $i => $it): [$r1, $r2] = $def['res']; ?>
   <div class="it">
     <div class="it-t"><b><?= esc($it[$r1] ?? '') ?></b><?php if ($r2): ?><p><?= esc(mb_strimwidth((string)($it[$r2] ?? ''), 0, 90, '…')) ?></p><?php endif; ?></div>

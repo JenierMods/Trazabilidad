@@ -73,6 +73,13 @@ function contenidoBase(): array {
             ['pregunta' => '¿Atiende en mi municipio?', 'respuesta' => 'Sí, atiendo en los 153 municipios de Nicaragua, también en las comarcas. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
             ['pregunta' => '¿Usted es del IPSA?', 'respuesta' => 'No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.'],
         ],
+        'pasos' => [
+            ['titulo' => 'Me escribe por WhatsApp', 'texto' => 'Cuántos animales tiene y dónde está su finca.'],
+            ['titulo' => 'Coordinamos la visita', 'texto' => 'Acordamos el día y le confirmo el precio antes de ir.'],
+            ['titulo' => 'Trabajo en su finca', 'texto' => 'Coloco los aretes y tomo los datos de cada animal.'],
+            ['titulo' => 'Registro oficial', 'texto' => 'Reporto todo al sistema del IPSA en el plazo que pide la norma.'],
+        ],
+        'antes_foto' => '',
         'antes' => [['texto' => 'Cédula del dueño'], ['texto' => 'Código de la finca (CUE) o documento de la propiedad'], ['texto' => 'Matrícula de fierro'], ['texto' => 'Cartas de venta de los animales comprados'], ['texto' => 'Ganado reunido en el corral o la manga']],
         'deptos_off' => [],
         'google_verif' => '',

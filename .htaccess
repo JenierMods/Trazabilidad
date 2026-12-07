@@ -14,6 +14,8 @@ RewriteRule ^(.*)$ https://jeniermods.com/$1 [R=301,L]
 
 # Los archivos internos no se abren desde el navegador
 RewriteRule ^includes/ - [F,L]
+# Archivos internos que no son de la pagina (notas, configuracion de git)
+RewriteRule (^|/)(README\.md|\.git.*|.*\.(md|log|bak|sql|zip|tmp))$ - [F,L]
 # Carpeta privada (solo si el hosting no deja guardarla fuera de public_html)
 RewriteRule ^datos(/|$) - [F,L]
 # En fotos/ solo se sirven las fotos JPG que crea el panel
