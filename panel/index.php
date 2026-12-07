@@ -263,7 +263,7 @@ function vista(string $s, array $v): void {
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#2e7d32">
 <title><?= $adentro && $s ? esc($secciones[$s]) . ' · ' : '' ?>Mi panel</title>
-<link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/panel/panel.css?v=<?= $vcss ?>">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/panel/panel.css?v=<?= $vcss ?>">
 <script src="/panel/panel.js?v=<?= $vjs ?>" defer></script></head>
 <body data-csrf="<?= esc($adentro ? csrf() : '') ?>">
 <?php if (!$adentro): ?>
