@@ -19,6 +19,8 @@ RewriteRule ^datos(/|$) - [F,L]
 # En fotos/ solo se sirven las fotos JPG que crea el panel
 RewriteCond %{REQUEST_URI} !^/fotos/(trabajo|sitio)/[a-z0-9-]+\.jpg$
 RewriteRule ^fotos/ - [F,L]
+# Fotos de trabajo con la nota en el nombre (para Google): lleva al archivo real
+RewriteRule ^fotos/trabajo/[a-z0-9-]+-([a-f0-9]{12}-[gm]\.jpg)$ fotos/trabajo/$1 [L]
 
 # Quitar /index.php de la direccion
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]

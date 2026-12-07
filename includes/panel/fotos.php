@@ -4,7 +4,7 @@ $por = 60; $paginas = max(1, (int)ceil(count($fotos) / $por));
 $pag = is_string($_GET['pag'] ?? null) && ctype_digit($_GET['pag']) ? max(1, min($paginas, (int)$_GET['pag'])) : 1;
 ?>
 <div class="card">
-  <label>Nota para las fotos que va a subir (opcional)<input id="nota" maxlength="120" placeholder="Ejemplo: Enchapado en Boaco"><span class="ayuda">Ayuda a que Google encuentre sus fotos.</span></label>
+  <label>Nota para las fotos que va a subir (opcional)<input id="nota" maxlength="120" placeholder="Ejemplo: Enchapado de terneros en Río Blanco, Matagalpa"><span class="ayuda">Escriba qué hizo y en qué municipio. Así Google encuentra sus fotos, y la foto aparece también en la página de ese departamento.</span></label>
   <label class="btn" id="subir-varias">+ Tomar o escoger fotos<input type="file" accept="image/*" multiple hidden></label>
   <div id="progreso" hidden><b id="prog-txt"></b><div class="barra"><i id="prog-barra"></i></div><span class="ayuda" id="prog-ayuda">No cierre esta página hasta que termine.</span></div>
 </div>

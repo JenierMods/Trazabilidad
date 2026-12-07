@@ -2,6 +2,7 @@
 // /trazabilidad-bovina/{departamento}: una pagina por departamento o region (para Google)
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/bloques.php';
+require_once __DIR__ . '/includes/galeria.php';
 
 $slug = isset($_GET['d']) && is_string($_GET['d']) ? $_GET['d'] : '';
 if (!isset(deptosActivos()[$slug])) {
@@ -62,6 +63,7 @@ require __DIR__ . '/includes/header.php';
 
 <?= bloqueServicios($de) ?>
 <?= bloquePasos() ?>
+<?= bloqueGaleria(6, $slug) ?>
 <?= bloqueAntes() ?>
 <?= bloqueCobertura($slug) ?>
 <?= bloqueContacto($cabecera) ?>

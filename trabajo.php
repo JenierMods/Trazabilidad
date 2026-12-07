@@ -16,9 +16,7 @@ require __DIR__ . '/includes/header.php';
 <section><div class="wrap">
   <nav class="migas" aria-label="Ruta" style="color:var(--gris);margin-bottom:14px"><a href="/">Inicio</a> › Mi trabajo</nav>
   <div class="tit"><h1 style="font-size:1.8rem">Mi trabajo</h1><p><?= count($fotos) ?> fotos de visitas a fincas.</p></div>
-  <div class="gal">
-  <?php foreach (array_slice($fotos, ($p - 1) * $por, $por) as $i => $f) echo fotoHtml($f, $i); ?>
-  </div>
+  <?= rejillaFotos(array_slice($fotos, ($p - 1) * $por, $por)) ?>
   <?php if ($paginas > 1): ?><nav class="paginas" aria-label="Páginas">
     <?php for ($i = 1; $i <= $paginas; $i++): ?><a href="/trabajo<?= $i > 1 ? '?p=' . $i : '' ?>"<?= $i === $p ? ' class="on" aria-current="page"' : '' ?>><?= $i ?></a><?php endfor; ?>
   </nav><?php endif; ?>

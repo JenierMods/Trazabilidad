@@ -91,7 +91,7 @@
   document.body.appendChild(d);
   var im = d.querySelector('img');
   g.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
+    var a = e.target.closest('a.ver');
     if (!a) return;
     e.preventDefault();
     im.src = a.getAttribute('href');
