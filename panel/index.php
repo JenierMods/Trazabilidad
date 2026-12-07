@@ -4,6 +4,12 @@
 require_once __DIR__ . '/../includes/panel-auth.php';
 require_once __DIR__ . '/../includes/imagen.php';
 require_once __DIR__ . '/../includes/galeria.php';
+
+// Departamento elegido para una foto: '' es "Automatico (por la nota)"
+function deptoElegido(): string {
+    $d = $_POST['depto'] ?? '';
+    return is_string($d) && isset(DEPARTAMENTOS[$d]) ? $d : '';
+}
 cabecerasPanel();
 
 $s   = is_string($_GET['s'] ?? null) ? $_GET['s'] : '';
@@ -159,10 +165,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $r = recibirFoto(["$dir/$id-g.jpg" => 1600, "$dir/$id-m.jpg" => 700]);
         if (is_string($r)) json(['error' => $r], 400);
         $m = @getimagesize("$dir/$id-m.jpg") ?: [700, 700];
-        $nota = limpio($_POST['nota'] ?? '', 120);
-        conCandado(function () use ($id, $nota, $m) {
+        $nota = limpio($_POST['nota'] ?? '', 120); $depto = deptoElegido();
+        conCandado(function () use ($id, $nota, $depto, $m) {
             $l = fotosLista();
-            array_unshift($l, ['id' => $id, 'nota' => $nota, 'mw' => $m[0], 'mh' => $m[1], 'fecha' => date('c')]);
+            array_unshift($l, ['id' => $id, 'nota' => $nota, 'depto' => $depto, 'mw' => $m[0], 'mh' => $m[1], 'fecha' => date('c')]);
             escribirJson('fotos.json', $l);
         });
         json(['ok' => true, 'id' => $id]);
@@ -178,10 +184,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ir('fotos', 'borrada', ['pag' => ctype_digit(pstr('pag')) ? pstr('pag') : '']);
 
     case 'nota_foto':
-        $id = pstr('id'); $nota = limpio($_POST['nota'] ?? '', 120);
-        conCandado(function () use ($id, $nota) {
+        $id = pstr('id'); $nota = limpio($_POST['nota'] ?? '', 120); $depto = deptoElegido();
+        conCandado(function () use ($id, $nota, $depto) {
             $l = fotosLista();
-            foreach ($l as &$f) if ($f['id'] === $id) $f['nota'] = $nota;
+            foreach ($l as &$f) if ($f['id'] === $id) { $f['nota'] = $nota; $f['depto'] = $depto; }
             escribirJson('fotos.json', $l);
         });
         ir('fotos', 'nota', ['pag' => ctype_digit(pstr('pag')) ? pstr('pag') : '']);
@@ -250,7 +256,7 @@ vista($s, compact('error'));
 // ===================== Vistas =====================
 function vista(string $s, array $v): void {
     $error = $v['error'] ?? '';
-    $oks = ['guardado' => 'Cambios guardados. Ya se ven en su página.', 'borrada' => 'Foto borrada.', 'nota' => 'Nota de la foto guardada. Ya se ve en su página.', 'restaurada' => 'Listo, la página volvió a como estaba en esa copia.',
+    $oks = ['guardado' => 'Cambios guardados. Ya se ven en su página.', 'borrada' => 'Foto borrada.', 'nota' => 'Foto guardada. Ya se ve en su página.', 'restaurada' => 'Listo, la página volvió a como estaba en esa copia.',
             'clave' => 'Contraseña cambiada. Se cerró el panel en los demás teléfonos.', 'bienvenida' => 'Contraseña creada. Bienvenido a su panel.'];
     $ok = is_string($_GET['ok'] ?? null) ? ($oks[$_GET['ok']] ?? '') : '';
     $secciones = ['fotos' => 'Fotos de trabajo', 'datos' => 'Habilitación y datos', 'yo' => 'Quién lo atiende', 'portada' => 'Portada',

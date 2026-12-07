@@ -53,6 +53,13 @@ function lugarDeNota(string $nota): string {
     return isset(deptosActivos()[$elegido]) ? $elegido : '';
 }
 
+// Departamento de una foto: el que eligio en el panel o, si dejo "Automatico", el de la nota
+function lugarFoto(array $f): string {
+    $d = (string)($f['depto'] ?? '');
+    if ($d !== '') return isset(deptosActivos()[$d]) ? $d : '';
+    return lugarDeNota((string)($f['nota'] ?? ''));
+}
+
 // Direccion de la foto con la nota en el nombre (el .htaccess la lleva al archivo real)
 function fotoUrl(array $f, string $tam): string {
     $s = slugTexto((string)($f['nota'] ?? ''));
@@ -69,7 +76,7 @@ function fechaCorta(string $iso): string {
 function fotoHtml(array $f, bool $enlaceLugar = true): string {
     $nota = trim((string)($f['nota'] ?? ''));
     $alt = $nota !== '' ? $nota : 'Trabajo de trazabilidad bovina en finca';
-    $lugar = lugarDeNota($nota);
+    $lugar = lugarFoto($f);
     $info = [];
     if ($lugar !== '' && $enlaceLugar) $info[] = '<a href="/trazabilidad-bovina/' . $lugar . '">' . esc(DEPARTAMENTOS[$lugar][0]) . '</a>';
     if (($fe = fechaCorta((string)($f['fecha'] ?? ''))) !== '') $info[] = '<time datetime="' . esc(substr((string)$f['fecha'], 0, 10)) . '">' . $fe . '</time>';
@@ -78,10 +85,10 @@ function fotoHtml(array $f, bool $enlaceLugar = true): string {
         . ($info ? '<small>' . implode(' · ', $info) . '</small>' : '') . '</figcaption></figure>';
 }
 
-// Fotos de un departamento (segun la nota), o todas si $depto es ''
+// Fotos de un departamento (elegido o segun la nota), o todas si $depto es ''
 function fotosDe(string $depto = ''): array {
     $f = fotosLista();
-    return $depto === '' ? $f : array_values(array_filter($f, fn($x) => lugarDeNota((string)($x['nota'] ?? '')) === $depto));
+    return $depto === '' ? $f : array_values(array_filter($f, fn($x) => lugarFoto($x) === $depto));
 }
 
 function rejillaFotos(array $fotos, bool $enlaceLugar = true): string {

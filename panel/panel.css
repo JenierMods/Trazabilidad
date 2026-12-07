@@ -73,3 +73,7 @@ textarea{resize:vertical;min-height:70px}
 .foto-d .btn-sec{display:inline-block;width:auto;padding:9px 14px;font-size:.85rem;background:#fff;color:var(--v);border:1.5px solid var(--v)}
 .foto-d .borrar{margin-top:8px;font-size:.8rem;padding:8px 12px}
 @media(min-width:700px){.fotos-l{grid-template-columns:1fr 1fr}}
+select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--borde);border-radius:9px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--tx)}
+.foto-d label{margin-bottom:10px}
+.sale{display:block;margin:0 0 4px;font-size:.8rem;font-weight:600}
+.sale.si{color:var(--v)}.sale.no{color:#8a5d00}

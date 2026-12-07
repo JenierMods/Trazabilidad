@@ -66,6 +66,7 @@
     var caja = document.getElementById('progreso'), txt = document.getElementById('prog-txt'),
         barra = document.getElementById('prog-barra'), ayuda = document.getElementById('prog-ayuda');
     var nota = (document.getElementById('nota') || {}).value || '';
+    var depto = (document.getElementById('depto') || {}).value || '';
     caja.hidden = false; multi.disabled = true;
     var bien = 0, mal = [], i = 0;
     function sig() {
@@ -79,7 +80,7 @@
       txt.textContent = 'Subiendo ' + (i + 1) + ' de ' + files.length + '…';
       barra.style.width = Math.round(i / files.length * 100) + '%';
       var f = files[i++];
-      achicar(f).then(function (b) { return enviar(b, { accion: 'subir_foto', nota: nota }, 3); })
+      achicar(f).then(function (b) { return enviar(b, { accion: 'subir_foto', nota: nota, depto: depto }, 3); })
         .then(function (d) { if (d.ok) bien++; else mal.push((d.error || 'Error') + ' (' + f.name + ')'); sig(); });
     }
     sig();
