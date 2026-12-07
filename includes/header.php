@@ -50,6 +50,7 @@ $negocio = [
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilo.css?v=<?= $v ?>">
 <?php if (!empty($precarga)): ?><link rel="preload" as="image" href="<?= esc($precarga) ?>"><?php endif; ?>
