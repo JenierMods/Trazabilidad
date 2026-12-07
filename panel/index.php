@@ -3,6 +3,7 @@
 // Desde aqui el dueno cambia fotos, datos, servicios, preguntas, etc. sin tocar codigo.
 require_once __DIR__ . '/../includes/panel-auth.php';
 require_once __DIR__ . '/../includes/imagen.php';
+require_once __DIR__ . '/../includes/galeria.php';
 cabecerasPanel();
 
 $s   = is_string($_GET['s'] ?? null) ? $_GET['s'] : '';
@@ -174,7 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
             @unlink(RAIZ . "/fotos/trabajo/$id-g.jpg"); @unlink(RAIZ . "/fotos/trabajo/$id-m.jpg");
         }
-        ir('fotos', 'borrada');
+        ir('fotos', 'borrada', ['pag' => ctype_digit(pstr('pag')) ? pstr('pag') : '']);
 
     case 'nota_foto':
         $id = pstr('id'); $nota = limpio($_POST['nota'] ?? '', 120);
@@ -183,7 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($l as &$f) if ($f['id'] === $id) $f['nota'] = $nota;
             escribirJson('fotos.json', $l);
         });
-        ir('fotos', 'guardado');
+        ir('fotos', 'nota', ['pag' => ctype_digit(pstr('pag')) ? pstr('pag') : '']);
 
     case 'lista_guardar':
     case 'lista_mover':
@@ -249,7 +250,7 @@ vista($s, compact('error'));
 // ===================== Vistas =====================
 function vista(string $s, array $v): void {
     $error = $v['error'] ?? '';
-    $oks = ['guardado' => 'Cambios guardados. Ya se ven en su página.', 'borrada' => 'Foto borrada.', 'restaurada' => 'Listo, la página volvió a como estaba en esa copia.',
+    $oks = ['guardado' => 'Cambios guardados. Ya se ven en su página.', 'borrada' => 'Foto borrada.', 'nota' => 'Nota de la foto guardada. Ya se ve en su página.', 'restaurada' => 'Listo, la página volvió a como estaba en esa copia.',
             'clave' => 'Contraseña cambiada. Se cerró el panel en los demás teléfonos.', 'bienvenida' => 'Contraseña creada. Bienvenido a su panel.'];
     $ok = is_string($_GET['ok'] ?? null) ? ($oks[$_GET['ok']] ?? '') : '';
     $secciones = ['fotos' => 'Fotos de trabajo', 'datos' => 'Habilitación y datos', 'yo' => 'Quién lo atiende', 'portada' => 'Portada',

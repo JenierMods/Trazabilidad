@@ -63,3 +63,13 @@ textarea{resize:vertical;min-height:70px}
 .paginas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
 .paginas a{min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid var(--v);text-decoration:none;font-weight:700}
 .paginas a.on{background:var(--v);color:#fff}
+/* Lista de fotos de trabajo */
+.fotos-l{display:grid;gap:12px}
+.foto-it{display:grid;grid-template-columns:104px 1fr;gap:12px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px}
+.foto-it img{width:104px;height:104px;object-fit:cover;border-radius:8px;display:block}
+.foto-d form{margin:0}
+.foto-d label{margin:0 0 4px}
+.foto-d .ayuda{display:block;margin-bottom:8px}
+.foto-d .btn-sec{display:inline-block;width:auto;padding:9px 14px;font-size:.85rem;background:#fff;color:var(--v);border:1.5px solid var(--v)}
+.foto-d .borrar{margin-top:8px;font-size:.8rem;padding:8px 12px}
+@media(min-width:700px){.fotos-l{grid-template-columns:1fr 1fr}}

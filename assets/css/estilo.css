@@ -212,7 +212,7 @@ details p{color:var(--gris);padding-bottom:16px;font-size:.94rem}
 .visor{margin:auto;border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
 .visor::backdrop{background:rgba(0,0,0,.85)}
 .visor img{max-width:94vw;max-height:88vh;display:block;border-radius:8px}
-.visor button{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#26332a;cursor:pointer;font-size:1.4rem;line-height:1}
+.visor button{position:absolute;top:8px;right:8px;width:44px;height:44px;box-shadow:0 2px 10px rgba(0,0,0,.35);font-weight:700;border-radius:50%;border:0;background:#fff;color:#26332a;cursor:pointer;font-size:1.4rem;line-height:1}
 @media(min-width:800px){.foto-txt.yo-g{grid-template-columns:380px 1fr}.gal{grid-template-columns:repeat(3,1fr);gap:18px}.gal.n1{grid-template-columns:1fr}.gal.n2{grid-template-columns:repeat(2,1fr);max-width:760px;margin:0 auto}}
 .gal .rv{opacity:1;transform:none}
 .paginas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
