@@ -88,7 +88,24 @@ function contenidoBase(): array {
 
 function contenido(): array {
     static $c = null;
-    if ($c === null) $c = array_replace(contenidoBase(), leerJson('contenido.json'));
+    if ($c === null) $c = migrarTextos(array_replace(contenidoBase(), leerJson('contenido.json')));
+    return $c;
+}
+
+// Cambio de "enchapado" a "areteo" (dic. 2026): cambia solo los textos que siguen
+// exactamente como venian de fabrica. Lo que el dueno haya escrito distinto no se toca.
+// Se guarda en el archivo la proxima vez que se guarde algo desde el panel.
+function migrarTextos(array $c): array {
+    if (($c['portada'][0]['titulo'] ?? '') === 'Enchapado de su ganado') $c['portada'][0]['titulo'] = 'Areteo de su ganado';
+    foreach ((array)$c['servicios'] as $i => $sv) {
+        if (!is_array($sv) || ($sv['titulo'] ?? '') !== 'Enchapado de ganado') continue;
+        $c['servicios'][$i]['titulo'] = 'Areteo de ganado';
+        if (($sv['texto'] ?? '') === 'Colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.')
+            $c['servicios'][$i]['texto'] = 'Enchapado: colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.';
+    }
+    foreach ((array)$c['preguntas'] as $i => $pr) {
+        if (is_array($pr) && ($pr['pregunta'] ?? '') === '¿Por qué tengo que enchapar mi ganado?') $c['preguntas'][$i]['pregunta'] = '¿Por qué tengo que aretear (enchapar) mi ganado?';
+    }
     return $c;
 }
 
