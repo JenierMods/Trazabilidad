@@ -6,6 +6,7 @@ $titulo = hab('Enchapador habilitado', 'Enchapador de ganado') . ' en Nicaragua 
 $descripcion = 'Enchapado de ganado bovino con aretes oficiales (chapas), reposición y registro del ganado en el sistema del IPSA. ' . hab('Operador habilitado', TITULO_PROF) . ' en los 153 municipios de Nicaragua.';
 $ruta = '/';
 $activo = 'inicio';
+$foto_principal = true;
 $precarga = fotoPortada(0)[0];
 $ld = preguntas() ? [ldPreguntas()] : [];
 require __DIR__ . '/includes/header.php';

@@ -33,7 +33,7 @@ $negocio = [
 <meta name="description" content="<?= esc($descripcion) ?>">
 <?php if (contenido()['google_verif'] !== ''): ?><meta name="google-site-verification" content="<?= esc(contenido()['google_verif']) ?>"><?php endif; ?>
 <link rel="canonical" href="<?= esc($canonical) ?>">
-<?php if (!empty($noindex) || HAB_PRUEBA): ?><meta name="robots" content="noindex, follow"><?php endif; ?>
+<?php if (!empty($noindex) || HAB_PRUEBA): ?><meta name="robots" content="noindex, follow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large"><?php endif; ?>
 <meta name="theme-color" content="#2e7d32">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_NI">
@@ -56,6 +56,9 @@ $negocio = [
 <?php if (!empty($precarga)): ?><link rel="preload" as="image" href="<?= esc($precarga) ?>"><?php endif; ?>
 <script type="application/ld+json"><?= json_encode($negocio, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php if (($ruta ?? '/') === '/'): ?><script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => MARCA, 'alternateName' => 'Jenier Trazabilidad Bovina', 'url' => SITIO_URL . '/'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php endif; ?>
+<?php if (!empty($foto_principal)): $tfy = @getimagesize(RAIZ . fotoYo()[1]) ?: [800, 1000]; ?><script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebPage', 'url' => $canonical, 'name' => $titulo,
+    'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => SITIO_URL . fotoYo()[1], 'width' => $tfy[0], 'height' => $tfy[1], 'caption' => NOMBRE . ', ' . mb_strtolower(TITULO_PROF)]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endif; ?>
 <?php foreach (($ld ?? []) as $x): ?><script type="application/ld+json"><?= json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>

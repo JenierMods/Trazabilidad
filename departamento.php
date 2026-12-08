@@ -21,6 +21,7 @@ $titulo = hab('Enchapador habilitado ', 'Enchapador de ganado ') . $en . ' | Tra
 $descripcion = 'Enchapado de ganado bovino ' . $en . ': ' . implode(', ', $clave) . ' y sus ' . count($munis) . ' municipios. Aretes (chapas), reposición y registro del ganado.';
 $ruta = '/trazabilidad-bovina/' . $slug;
 $activo = 'cobertura';
+$foto_principal = true;
 $ld = [[
     '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => SITIO_URL . '/'],
@@ -50,6 +51,12 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </div>
+
+<?php $fy = fotoYo(); ?>
+<div class="wrap"><div class="quien-card">
+  <img src="<?= esc($fy[0]) ?>" srcset="<?= esc($fy[0]) ?> 480w, <?= esc($fy[1]) ?> 800w" sizes="110px" width="480" height="600" alt="<?= esc(NOMBRE . ', ' . mb_strtolower(TITULO_PROF) . ', enchapador de ganado ' . $en) ?>" fetchpriority="high">
+  <div><b><?= esc(NOMBRE) ?></b><small><?= esc(TITULO_PROF) ?></small><span>Yo mismo llego a su finca <?= esc($en) ?> a enchapar su ganado.</span></div>
+</div></div>
 
 <section style="padding-bottom:20px"><div class="wrap texto rv">
   <p>Enchapar o aretear el ganado es ponerle a cada animal su par de aretes oficiales, las chapas, y hacer el registro del ganado en el sistema nacional de trazabilidad del IPSA. Si su ganado se va a vender o movilizar, la norma lo pide. Yo me encargo del trabajo en el corral y del reporte al sistema.</p>
