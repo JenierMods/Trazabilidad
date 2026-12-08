@@ -54,11 +54,11 @@ function contenidoBase(): array {
         'yo_puntos'    => ['Atención directa, sin intermediarios', 'Precio claro antes de cada visita', 'Servicio en toda Nicaragua'],
         'yo_foto'      => '',
         'portada'      => [
-            ['titulo' => 'Enchapado de su ganado', 'linea2' => 'en toda Nicaragua', 'texto' => 'Trazabilidad bovina: coloco los aretes oficiales, repongo los perdidos y registro su ganado en el sistema del IPSA, en su finca.', 'foto' => ''],
+            ['titulo' => 'Areteo de su ganado', 'linea2' => 'en toda Nicaragua', 'texto' => 'Trazabilidad bovina: coloco los aretes oficiales, repongo los perdidos y registro su ganado en el sistema del IPSA, en su finca.', 'foto' => ''],
             ['titulo' => 'Su ganado identificado', 'linea2' => 'y en regla', 'texto' => 'Coloco el par de aretes oficiales y reporto cada animal al IPSA en el plazo que pide la norma.', 'foto' => ''],
         ],
         'servicios' => [
-            ['icono' => 'arete',    'titulo' => 'Enchapado de ganado',     'texto' => 'Colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.'],
+            ['icono' => 'arete',    'titulo' => 'Areteo de ganado',        'texto' => 'Enchapado: colocación del par de aretes oficiales en su finca y registro de cada animal en el sistema.'],
             ['icono' => 'repone',   'titulo' => 'Reposición de aretes',    'texto' => 'Si un animal perdió la bandera o el botón, se repone y no pierde su trazabilidad.'],
             ['icono' => 'mas',      'titulo' => 'Registro de nacimientos', 'texto' => 'Aretes y registro para sus terneros, desde los seis meses de edad o antes si salen de la finca.'],
             ['icono' => 'menos',    'titulo' => 'Reporte de bajas',        'texto' => 'Reporte de animales muertos, consumidos o perdidos, para tener su inventario al día.'],
@@ -67,7 +67,7 @@ function contenidoBase(): array {
         ],
         'preguntas' => [
             ['pregunta' => '¿Qué es la trazabilidad bovina?', 'respuesta' => 'Es el sistema que permite seguir a cada animal desde la finca donde nació, en sus ventas y traslados, hasta el matadero. Cada animal lleva un par de aretes oficiales (chapas) con un número único y queda registrado en el sistema nacional del IPSA.'],
-            ['pregunta' => '¿Por qué tengo que enchapar mi ganado?', 'respuesta' => 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
+            ['pregunta' => '¿Por qué tengo que aretear (enchapar) mi ganado?', 'respuesta' => 'La norma pide identificar al ganado con el par de aretes oficiales desde los seis meses de edad. Para venderlo, movilizarlo o llevarlo al matadero, cada animal debe llevar sus dos aretes y estar registrado.'],
             ['pregunta' => '¿Qué pasa si mi animal perdió un arete?', 'respuesta' => 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos y no se puede comprobar cuál era su número, se identifica como animal nuevo.'],
             ['pregunta' => '¿Cuánto cuesta el servicio?', 'respuesta' => 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
             ['pregunta' => '¿Atiende en mi municipio?', 'respuesta' => 'Sí, atiendo en los 153 municipios de Nicaragua, también en las comarcas. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],

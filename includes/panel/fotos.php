@@ -12,7 +12,7 @@ $opciones = function (string $sel) use ($activos): string {
 $pag = is_string($_GET['pag'] ?? null) && ctype_digit($_GET['pag']) ? max(1, min($paginas, (int)$_GET['pag'])) : 1;
 ?>
 <div class="card">
-  <label>Nota para las fotos que va a subir (opcional)<input id="nota" maxlength="120" placeholder="Ejemplo: Enchapado de terneros en Río Blanco, Matagalpa"><span class="ayuda">Escriba qué hizo y en qué municipio. Así Google encuentra sus fotos.</span></label>
+  <label>Nota para las fotos que va a subir (opcional)<input id="nota" maxlength="120" placeholder="Ejemplo: Areteo de terneros en Río Blanco, Matagalpa"><span class="ayuda">Escriba qué hizo y en qué municipio. Así Google encuentra sus fotos.</span></label>
   <label>Departamento<select id="depto"><?= $opciones('') ?></select><span class="ayuda">“Automático” lo saca de la nota. Si elige uno, la foto sale también en la página de ese departamento.</span></label>
   <label class="btn" id="subir-varias">+ Tomar o escoger fotos<input type="file" accept="image/*" multiple hidden></label>
   <div id="progreso" hidden><b id="prog-txt"></b><div class="barra"><i id="prog-barra"></i></div><span class="ayuda" id="prog-ayuda">No cierre esta página hasta que termine.</span></div>

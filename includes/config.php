@@ -5,7 +5,7 @@ if (!defined('SITIO')) {
     date_default_timezone_set('America/Managua');
     require_once __DIR__ . '/datos.php';
 
-    define('SITIO_URL', 'https://jeniermods.com');
+    define('SITIO_URL', 'https://www.jeniermods.com');
     define('NOMBRE', 'Jenier Alvarado Ortega');
     define('MARCA', 'Jenier · Trazabilidad Bovina');
 

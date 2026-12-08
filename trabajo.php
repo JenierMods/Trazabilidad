@@ -9,7 +9,7 @@ $paginas = (int)ceil(count($fotos) / $por);
 $p = max(1, (int)($_GET['p'] ?? 1));
 if ($p > $paginas) { http_response_code(404); require __DIR__ . '/404.php'; exit; }
 $titulo = 'Fotos de mi trabajo' . ($p > 1 ? ' (página ' . $p . ')' : '') . ' | Trazabilidad bovina - Jenier';
-$descripcion = 'Fotos de visitas a fincas: enchapado de ganado, reposición de aretes y registro de bovinos en Nicaragua.';
+$descripcion = 'Fotos de visitas a fincas: areteo y enchapado de ganado, reposición de aretes y registro de bovinos en Nicaragua.';
 $ruta = '/trabajo' . ($p > 1 ? '?p=' . $p : '');
 require __DIR__ . '/includes/header.php';
 ?>

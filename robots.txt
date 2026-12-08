@@ -3,4 +3,4 @@ Allow: /
 Disallow: /includes/
 Disallow: /panel/
 
-Sitemap: https://jeniermods.com/sitemap.xml
+Sitemap: https://www.jeniermods.com/sitemap.xml
