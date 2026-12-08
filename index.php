@@ -2,8 +2,8 @@
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/bloques.php';
 require_once __DIR__ . '/includes/galeria.php';
-$titulo = 'Areteo y enchapado de ganado en Nicaragua | Trazabilidad bovina - Jenier';
-$descripcion = 'Areteo de ganado bovino con aretes oficiales (chapas), reposición y registro del ganado en el sistema del IPSA. ' . hab('Operador habilitado', TITULO_PROF) . ' en los 153 municipios de Nicaragua.';
+$titulo = 'Enchapador y areteo de ganado en Nicaragua | Trazabilidad bovina';
+$descripcion = 'Enchapado y areteo de ganado con aretes oficiales (chapas), reposición y registro en el sistema del IPSA. ' . hab('Operador habilitado', TITULO_PROF) . ' en los 153 municipios de Nicaragua.';
 $ruta = '/';
 $activo = 'inicio';
 $foto_principal = true;
@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
   <figure class="yo rv iz"><img src="<?= esc($fy[0]) ?>" srcset="<?= esc($fy[0]) ?> 480w, <?= esc($fy[1]) ?> 800w" sizes="(min-width:800px) 380px, 90vw" width="480" height="600" alt="<?= esc(NOMBRE . ', ' . mb_strtolower(TITULO_PROF)) ?>">
     <figcaption><b><?= esc(NOMBRE) ?></b><?= hab('Operador habilitado por el IPSA · N.º ' . esc(HABILITACION), esc(TITULO_PROF)) ?></figcaption></figure>
   <div class="rv de"><h2>Quién lo atiende</h2>
-    <p style="color:var(--gris)">Soy <?= esc(NOMBRE) ?>, <?= esc(mb_strtolower(TITULO_PROF)) ?><?= hab(' y operador de trazabilidad habilitado por el IPSA', '') ?>. <?= esc($c['yo_texto']) ?></p>
+    <p style="color:var(--gris)">Soy <?= esc(NOMBRE) ?>, <?= esc(mb_strtolower(TITULO_PROF)) ?><?= hab(' y operador de trazabilidad habilitado por el IPSA', '') ?>. Muchos productores me buscan como enchapador de ganado. <?= esc($c['yo_texto']) ?></p>
     <ul class="lst">
       <?php if (habilitado()): ?><li><span class="ic"><?= icono('check', 13) ?></span>Operador habilitado por el IPSA (N.º <?= esc(HABILITACION) ?>)</li><?php endif; ?>
       <?php foreach ((array)$c['yo_puntos'] as $x): if (trim((string)$x) === '') continue; ?><li><span class="ic"><?= icono('check', 13) ?></span><?= esc($x) ?></li><?php endforeach; ?>
