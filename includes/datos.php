@@ -71,7 +71,7 @@ function contenidoBase(): array {
             ['pregunta' => '¿Qué pasa si mi animal perdió un arete?', 'respuesta' => 'Si perdió solo uno, se repone y el animal no pierde su trazabilidad. Si perdió los dos y no se puede comprobar cuál era su número, se identifica como animal nuevo.'],
             ['pregunta' => '¿Cuánto cuesta el servicio?', 'respuesta' => 'Depende de la cantidad de animales y de la zona. Escríbame por WhatsApp y le confirmo el precio antes de la visita.'],
             ['pregunta' => '¿Atiende en mi municipio?', 'respuesta' => 'Sí, atiendo en los 153 municipios de Nicaragua, también en las comarcas. Coordinamos la fecha según la zona, y si hay varias fincas cercanas se organiza una sola visita.'],
-            ['pregunta' => '¿Usted es del IPSA?', 'respuesta' => 'No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.'],
+            ['pregunta' => '¿Usted es del IPSA?', 'respuesta' => 'No. Soy un técnico independiente, no trabajo para el IPSA.'],
         ],
         'pasos' => [
             ['titulo' => 'Me escribe por WhatsApp', 'texto' => 'Cuántos animales tiene y dónde está su finca.'],
@@ -105,6 +105,9 @@ function migrarTextos(array $c): array {
     }
     foreach ((array)$c['preguntas'] as $i => $pr) {
         if (is_array($pr) && ($pr['pregunta'] ?? '') === '¿Por qué tengo que enchapar mi ganado?') $c['preguntas'][$i]['pregunta'] = '¿Por qué tengo que aretear (enchapar) mi ganado?';
+        // Decia "habilitado" sin tener todavia el numero: se cambia hasta que ponga su numero en el panel
+        if (is_array($pr) && ($pr['respuesta'] ?? '') === 'No. Soy un operador independiente habilitado por el IPSA para hacer la trazabilidad de su ganado.' && trim((string)($c['habilitacion'] ?? '')) === '')
+            $c['preguntas'][$i]['respuesta'] = 'No. Soy un técnico independiente, no trabajo para el IPSA.';
     }
     return $c;
 }
