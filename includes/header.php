@@ -21,6 +21,8 @@ $negocio = [
         array_map(fn($d) => ['@type' => 'AdministrativeArea', 'name' => $d[0] . ', Nicaragua'], array_values(deptosActivos()))),
     'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Servicios de trazabilidad bovina', 'itemListElement' =>
         array_map(fn($x) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $x[1], 'description' => $x[2]]], servicios())],
+    // Mismo horario que el Perfil de Empresa de Google (lunes a sabado, 8 a 5; domingo cerrado)
+    'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'opens' => '08:00', 'closes' => '17:00']],
     'founder' => ['@type' => 'Person', 'name' => NOMBRE, 'jobTitle' => TITULO_PROF, 'image' => SITIO_URL . fotoYo()[1]],
 ];
 ?><!doctype html>
